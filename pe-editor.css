@@ -207,6 +207,10 @@ html:not(.pe-showdel) .pe-del{display:none!important}
 .pe-look-note{font-family:'Patrick Hand',cursive;font-weight:400;text-decoration:underline wavy #4b8bff}
 .pe-look-plain{font-weight:700;font-size:12px}
 .pe-fonts .pe-b{font-weight:400!important;font-size:15px}
+.pe-lcs{gap:8px}
+.pe-lc{display:grid;justify-items:center;gap:2px;font:800 11px Nunito,system-ui,sans-serif;cursor:pointer;position:relative;min-width:44px}
+.pe-lc span{width:36px;height:36px;border-radius:50%;border:2px solid #13201f;box-shadow:0 1px 3px #0003}
+.pe-lc input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .pe-every{display:grid;justify-items:center;gap:2px;font:800 11px Nunito,system-ui,sans-serif;cursor:pointer;position:relative}
 .pe-every span{width:38px;height:38px;border-radius:50%;border:2px solid #13201f;box-shadow:0 1px 3px #0003}
 .pe-every input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
@@ -231,3 +235,33 @@ html:not(.pe-showdel) .pe-del{display:none!important}
 html:not(.pe-on) .pe-undochip{display:none}
 @media (max-width:480px){.pe-undochip{bottom:66px}}
 .pe-bar button.undo span{white-space:nowrap}
+
+.pe-picbox{width:320px}.pe-picbox .pe-pb{gap:8px}
+.pe-url{width:100%;box-sizing:border-box;border:2px solid #13201f;border-radius:10px;padding:10px;font:700 15px Nunito,system-ui,sans-serif}
+.pe-pkmsg.warn{color:#b3261e;opacity:1}
+.pe-picbox{width:360px;max-height:min(80vh,640px)}
+.pe-pktabs{display:flex;gap:4px;padding:8px 10px 0}
+.pe-pktabs button{flex:1;border:2px solid #13201f;border-radius:10px;background:#fff;color:#13201f;font:900 13px Nunito,system-ui,sans-serif;padding:7px 4px;cursor:pointer}
+.pe-pktabs button[aria-pressed="true"]{background:#13201f;color:#fff}
+.pe-elgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.pe-elgrid button{aspect-ratio:1;border:2px solid #13201f22;border-radius:10px;background:#fff;padding:6px;cursor:pointer;display:grid;place-items:center}
+.pe-elgrid button:hover{border-color:#13201f}
+.pe-elgrid img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pe-libit{position:relative;display:block}.pe-libit>button:first-child{width:100%}
+.pe-libx{position:absolute;top:-6px;right:-6px;width:24px!important;height:24px;aspect-ratio:auto!important;padding:3px!important;border-radius:50%!important;border:2px solid #13201f!important;background:#fff}
+.pe-libx svg{width:12px;height:12px}
+.pe-chip{border:2px solid #13201f;border-radius:999px;background:#fff;color:#13201f;font:800 13px Nunito,system-ui,sans-serif;padding:4px 10px;cursor:pointer}
+.pe-pic.pe-stk{overflow:visible}
+img.pe-elpic{display:block;max-width:100%;height:auto;margin:0 auto 8px;border-radius:10px;object-fit:contain;pointer-events:none}
+img.pe-elpic[data-pp="left"]{float:left;margin:0 10px 6px 0}
+img.pe-elpic[data-pp="right"]{float:right;margin:0 0 6px 10px}
+img.pe-elpic[data-pp="icon"]{display:inline-block;vertical-align:middle;margin:0 .35em 0 0;border-radius:4px}
+.pe-hideart>svg,.pe-hideart>.art,.pe-hideart>.ico,.pe-hideart>img:not(.pe-elpic){display:none!important}
+
+/* pictures inside cards: easy to find and grab while editing */
+.pe-on #view :is(.lk,.tile,.urow,.otr,.ws) :is(svg,img,.art){cursor:grab;border-radius:10px;transition:outline-color .12s}
+.pe-on #view :is(.lk,.tile,.urow,.otr,.ws):hover :is(svg,img,.art){outline:2px dashed #0d8f8a88;outline-offset:3px}
+.pe-on #view :is(.lk,.tile,.urow,.otr,.ws) :is(svg,img,.art):hover{outline:3px solid #0d8f8a;outline-offset:3px;background:#0d8f8a14}
+.pe-grab{position:absolute;z-index:2147483000;width:36px;height:36px;border-radius:50%;border:3px solid #fff;background:#0d8f8a;color:#fff;display:grid;place-items:center;padding:0;cursor:grab;box-shadow:0 2px 8px #0006;touch-action:none}
+.pe-grab:hover{background:#0a6f6b;transform:scale(1.08)}.pe-grab:active{cursor:grabbing}.pe-grab[hidden]{display:none}
+@media (pointer:coarse){.pe-grab{width:44px;height:44px}}

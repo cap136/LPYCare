@@ -2,7 +2,7 @@
 
 Games, Stand or Sit, printable worksheets, and cue and response cards for PATHS Units 1 to 10 (Lessons 1 to 48).
 
-Live site: https://cap136.github.io/paths-extended/
+Live site: https://cap136.github.io/LPYCare/
 
 - `index.html`: the app (games, Adapt panel, worksheets, cards)
 - First-time help: a welcome note on the first visit, a 1-minute tour that spotlights the real page (header button, Start here, or any lesson page), a "Start here" box on the home page (can be hidden), "How to use this page" notes on unit and lesson pages, a "How this works" note on every activity, and a Help and FAQ page at `#help` (Help button in the top bar). Edit the tour in `TOUR` and the FAQ in `helpPage()`.
@@ -14,9 +14,48 @@ Live site: https://cap136.github.io/paths-extended/
 - Slides: your own Canva decks from `data/resources.js` (`DECKS`, and `SLIDE` for where each lesson starts). Lesson pages have an **Open my slides** button.
 - `data/unitNN.js`: one file of games per unit. Add a lesson by copying a block in the same format.
 
+Live copy of ycarehub, last matched Dec 16 2026. Left out on purpose: the Reference page (SEL domains, executive functioning), the Daily schedule page, the SEL standards section and pickers, and the skill codes on sample plans.
+
 ## Lesson Planner link
 
 Each lesson page has an **Add to my Lesson Planner** button. It opens the [Lesson Planner](https://cap136.github.io/LessonPlanner/) PATHS add-on with that lesson ready to add to a plan.
 
 - `planner/paths-lessons.json` is the lesson list the planner reads (units, lessons, big questions, games, printables, read-alouds and links). **After adding or changing lessons, rebuild it:** `node tools/build-planner-feed.js . planner/paths-lessons.json`
 - Using your own copy of the planner? Open this site once with `?planner=https://YOURNAME.github.io/LessonPlanner/` and the buttons remember it.
+
+## Admin edit mode
+
+- **Admin** button (bottom left) or add `#admin` to the address. First time: make a PIN.
+- **Editing is on:** tap any words to rename them right there (Enter or tap off saves, Esc cancels). Unit, lesson and game names change everywhere they show. Drag the dotted grip to move unit tiles, lesson and activity cards, menu buttons and rows. Tap the eye to hide something (faded for you, gone for visitors; tap again to show).
+- **Design:** colors, title and body fonts, corners, outlines, shadows, and each unit's color.
+- **Settings:** GitHub key (so edits go live for every device and visitor), show or hide the Admin button, change PIN, lock this device, undo every edit.
+- Edits save on the device right away and publish to `data/site.js` in this repo. Delete what's inside `window.YCH_SITE = {...}` to go back to the original. The code is `edit.js`.
+- A copy of this site edits only itself (the repo comes from the address).
+
+## Visuals
+
+- **Visuals** tab (`#visuals`): the pages from the Canva deck "YMCA Visuals & Policy References" (space signs, staff and student sheets, ratio charts, OCCRRA tips). Each page (`#vis-music`, `#vis-ratio1`...) is one landscape letter sheet with a Print button.
+- Every word, box and picture is a page-editor piece: turn on Edit page to retype, drag, resize, recolor, swap or delete it. Edits save to `data/pages.json`. More, Reset this page goes back to the starting version.
+- **Folders:** New folder, tap a folder's name to rename it, drag a folder's button to reorder. Move a page by dragging its dots to another folder (or onto a folder button), or with its Folder menu. Deleting a folder keeps its pages under Not in a folder.
+- **New page:** pick a starting layout (blank, sign, First / Then, choice board, picture schedule, cut-out cards, labels, checklist, chart) or tap Make a copy on any page. Layouts are the `tpl-` pages in `data/visuals.js`.
+- **Print together (everyone):** Add to print on any pages, then set copies, order, and 1, 2, 4, 6 or 9 on a sheet. Admins can save the pile as a Print set, or put the pages all on one new editable page (up to 9).
+- Folders, names, order and print sets save in `data/site.js` (`visuals`). A visitor's print pile stays on their device.
+- Starting pages are in `data/visuals.js`, pictures in `data/pics/vis-*.png`, code in `visuals.js`. Names and birthdays are written by hand on the printed sheets, never typed on the site.
+
+## Director profiles (every copy)
+
+Site directors can make a profile, Girls Hub style. No student information anywhere.
+
+- **Director sign in** button in the top bar (shows once profiles are on). New people tap **Ask to join**; an admin lets them in and gets a one-time PIN to send; they pick their own PIN the first time.
+- **My page** (`#me`): picture (crop and zoom), name, title, site, color and banner, About me, What I'm working on (tap to change, tap off to save). **My notes** are private (only that person sees them). **My lessons and week**: the star button at the top of any lesson, game or unit page saves it; drag saved lessons onto Mon to Fri.
+- **Settings follow you:** Adapt choices, answer ways, scores and other site settings save to the profile and come back on any device you sign in on.
+- **Directors** (`#directors`): share ideas, wins, questions and pictures with the other directors on that copy, link a saved lesson, reply, say thanks. See who's here and open anyone's page.
+- **Admin** (`#dir-admin`, owners and admins): join requests, people (roles, New PIN, Remove), posts waiting, settings (title, welcome line, join code, approve posts first).
+- **Every copy (main site owner):** add each copy's web app link and Owner key under Admin, Every copy of this site, then **Manage directors** on that copy from here. Each copy also has its own owner and admins.
+
+### Turn it on for a copy
+
+1. Make a Google Sheet (for example "LPYCare Directors"), Extensions, Apps Script, paste `apps-script/Code.gs`, run `setup()` once.
+2. Deploy, New deployment, Web app, Execute as Me, Who has access Anyone. Copy the link.
+3. On the copy's site: Admin, Settings, Director profiles, paste the link, Turn on profiles.
+4. Sign in as Owner with PIN 1234 and pick a new PIN. The Owner key for the main ycarehub is in the sheet's Settings tab.

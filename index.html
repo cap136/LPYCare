@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="https://cap136.github.io/ControlCenter/cc.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LPYCare</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,14 +22,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="pe-editor.css?v=7">
-<script id="enter-newline">/* Enter makes a new line in editable text; tap off or Esc still finishes and saves (Dec 14 2026) */
-(function(){if(window.__enterNL)return;window.__enterNL=1;
-window.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target;if(!t||!t.isContentEditable)return;if(t.closest&&t.closest("[data-lid],[data-enter-keep]"))return;e.stopImmediatePropagation();e.preventDefault();var h=t.closest("[contenteditable]")||t;if(!/pre/.test(getComputedStyle(h).whiteSpace))h.style.whiteSpace="pre-wrap";try{document.execCommand("insertLineBreak")}catch(x){}},true);
-var q=0;function mark(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var p=n.parentElement;if(!p||p.dataset.nlDone||/^(SCRIPT|STYLE|TEXTAREA|PRE|CODE|OPTION)$/.test(p.tagName))continue;if(/\S[ \t]*\n\s*\S/.test(n.nodeValue)&&/normal|nowrap/.test(getComputedStyle(p).whiteSpace)){p.style.whiteSpace="pre-line";p.dataset.nlDone="1"}}}
-function soon(){if(!q)q=requestAnimationFrame(mark)}
-function start(){soon();new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,characterData:true})}
-if(document.body)start();else document.addEventListener("DOMContentLoaded",start)})();</script>
+<link rel="stylesheet" href="pe-editor.css?v=11">
 </head>
 <body>
 <style>
@@ -100,9 +93,51 @@ details.howto.mini{margin:6px 0 12px;padding:4px 12px;font-size:15px}details.how
 <style>
 /* ---------- unit opening pages: each unit has its own look ---------- */
 .ucover{position:relative;border:4px solid #13201f;border-radius:22px;padding:20px 20px 18px;color:#13201f;box-shadow:6px 6px 0 var(--line);overflow:hidden;margin-top:6px}
-.ucover .unum{font-family:"Lilita One";font-size:64px;line-height:.9;opacity:.9}
+.ucover .unum{font-family:"Lilita One";font-size:64px;line-height:.9;opacity:.9}.ucover .unum.long{font-size:clamp(30px,5.2vw,48px);line-height:1;max-width:calc(100% - 180px)}
+.ych-ph{display:none!important}
+@media(min-width:760px){.pf.pfw{grid-column:span 2}}.pfw li{margin:5px 0}.pfw p+p{margin-top:8px}
 .ucover h2{font-size:clamp(30px,5vw,42px);max-width:15ch;margin-top:4px}
 .ucover p{margin:6px 0 0;font-weight:800;max-width:40ch}
+.rqsec{margin:14px 0;padding:16px 18px}.rqsec .lsec{margin-top:0}
+.rqbody p{margin:8px 0;font-weight:600;line-height:1.45}.rqbody ul,.rqbody ol{margin:6px 0 10px;padding-left:22px;font-weight:600;line-height:1.45}
+.rqbody a{color:inherit;text-decoration:underline}.rq-h4{margin:14px 0 4px;font-size:17px}
+.rq-tw{overflow-x:auto;margin:10px 0}.rq-t{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+.rq-t th,.rq-t td{border:2px solid #13201f;padding:7px 9px;text-align:left;vertical-align:top}.rq-t th{background:var(--yel,#ffd60a);color:var(--ych-on-yel,#13201f)}
+.rq-grp td{background:#f3eef7;font-weight:900}.rq-blank{display:inline-block;min-width:120px;border-bottom:2px solid #13201f;margin:0 4px}
+.crumbs .reqb{margin-left:auto}.crumbs .reqb2,.crumbs .reqb2+.helpb{margin-left:6px}
+.lan-controls{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end}.lan-pick{display:grid;gap:4px}.lan-pick select,.lan-in{font:700 15px Nunito,system-ui,sans-serif;padding:9px 10px;border:2px solid #13201f;border-radius:10px;min-width:240px}
+.lan-edit{display:grid;gap:12px;margin-top:12px;padding-top:12px;border-top:2px dashed #13201f}.lan-edit .row,.lan-controls .row{gap:6px;flex-wrap:wrap;margin-top:4px}.lan-name{font:900 18px Nunito,sans-serif;padding:6px 10px;border:2px dashed #13201f;border-radius:10px;min-width:160px}
+.lan-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#13201f;color:#fff;font:800 14px Nunito,sans-serif;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3000}.lan-toast.on{opacity:1}
+.selpick{margin:10px 0 0}.selpick label{display:grid;gap:4px}.selpick select{font:700 14px Nunito,system-ui,sans-serif;padding:8px;border:2px solid #13201f;border-radius:10px;max-width:100%}
+.qa-list{display:grid;gap:4px}.qa-it{display:flex;gap:10px;align-items:flex-start;font-weight:700;padding:6px 8px;border-radius:10px;cursor:pointer}.qa-it:hover{background:#f3eef7}.qa-it input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--teal,#8b238f)}.qa-it input:checked+span{opacity:.7}
+.inv-t td:first-child{min-width:180px}.inv-t td:last-child{font-size:13px}.inv-need{background:#fff2a8!important;color:#13201f!important}.inv-low{background:#ffd5d5!important;color:#8a1010!important}.inv-safe{display:block;font-size:12.5px;opacity:.8;font-weight:700}
+.no-paths .svbtn,.no-paths .sv,.no-paths [data-paths]{display:none!important}
+#view.catc .umenu button.on{background:var(--cat);border-color:#13201f;color:#fff}#view.catc .rq-t th{background:var(--cat);color:#fff}#view.catc .lk{border-left:12px solid var(--cat)}#view.catc .lsec{border-bottom:5px solid var(--cat);display:inline-block;padding-bottom:2px}
+.mtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 6px}.mtools input{font:inherit;font-size:17px;padding:8px 12px;border:3px solid var(--line);border-radius:12px;min-width:240px;flex:1 1 240px;max-width:420px}
+.mtypes{display:flex;flex-wrap:wrap;gap:6px}.chipb{font:inherit;font-weight:800;font-size:14px;padding:6px 12px;min-height:36px;border:2px solid var(--line);border-radius:999px;background:#fff;color:#13201f;cursor:pointer}.chipb.on{background:var(--cat,#0b7ec7);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:6px 0 18px}
+.mcard{background:#fff;border:3px solid var(--line);border-top:10px solid var(--cat,#0b7ec7);border-radius:14px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 var(--line)}
+.mcard.on{background:var(--catbg,#eef6fb);outline:3px solid var(--cat,#0b7ec7);outline-offset:2px}
+.mcard h4{margin:0;font-size:19px;line-height:1.2}.mmeta{margin:0;font-size:14px;opacity:.8}.msafe{margin:0;font-size:13px;background:#fff4d6;border-radius:8px;padding:4px 8px}
+.mused{font-size:14px;line-height:1.7}.mused .lnk{font-size:13px;padding:2px 8px;min-height:0}
+.mact{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:4px}.mact .btn{width:100%;background:var(--cat,#0b7ec7);color:#fff}.mact select{font:inherit;font-size:15px;padding:7px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.mpick{font-size:14px;font-weight:800;display:flex;gap:6px;align-items:center;align-self:flex-end;cursor:pointer}.mpick input{width:20px;height:20px;accent-color:var(--cat,#0b7ec7)}
+.mtab td{vertical-align:middle}.mtab td:first-child,.mtab th:first-child{width:1%;white-space:nowrap;text-align:center}.mtab input[type=checkbox]{width:20px;height:20px;accent-color:var(--cat,#0b7ec7);cursor:pointer}.mrow.on td{background:var(--catbg,#eef6fb)}
+.mopen{font:inherit;font-weight:800;font-size:16px;background:none;border:0;padding:2px 0;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--cat,#0b7ec7);text-decoration-thickness:3px;text-underline-offset:3px}.mopen:hover{color:var(--cat,#0b7ec7)}
+.mdetail{display:grid;grid-template-columns:minmax(260px,380px) minmax(240px,1fr);gap:18px;align-items:start;margin:8px 0 18px}.mdetail .mcard h4{font-size:24px}@media(max-width:700px){.mdetail{grid-template-columns:1fr}}
+.mfacts dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0}.mfacts dt{font-weight:800}.mfacts dd{margin:0}
+.mbar{position:sticky;bottom:12px;z-index:30;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:3px solid var(--line);border-left:12px solid var(--cat,#0b7ec7);border-radius:14px;padding:10px 14px;box-shadow:5px 5px 0 var(--line);margin:10px 0}.mbar[hidden]{display:none}
+@media print{.mact,.mpick{display:none}}
+.stdchips .chip{margin:0 4px 4px 0;display:inline-block}
+[data-bind]{white-space:pre-line}
+.tline .ttag{font-size:13px}.ttag-day{background:#ffd60a!important;color:#13201f!important}.ttag-week{background:#4b8bff!important;color:#fff!important}.ttag-idea{background:#a3cb38!important;color:#13201f!important}
+.tname{display:block;font-family:"Lilita One";font-weight:400;font-size:20px;line-height:1.1;margin-bottom:2px}
+.tbox,.pbox{border:3px dashed #13201f;border-radius:16px;padding:12px 14px;margin:12px 0;background:#fff}.pbox{border-style:solid;box-shadow:4px 4px 0 var(--line)}.pbox .lsec{margin-top:0}
+.tbox .row{gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.pf b{display:block;font-size:14px;margin-bottom:3px}.pf p,.pf ol,.pf ul{margin:0;font-weight:700}.pf ol,.pf ul{padding-left:20px}
+.pfin{min-height:40px;border:2px solid #13201f;border-radius:10px;padding:8px 10px;background:#fffdf3;white-space:pre-wrap;font-weight:700;outline:none;cursor:text}
+.pfin:focus{box-shadow:0 0 0 3px var(--yel,#ffd60a)}.pfin:empty:before{content:attr(data-ph);opacity:.45;font-weight:600}
 .ucover .art{position:absolute;right:16px;top:14px;bottom:14px;display:flex;align-items:center;pointer-events:none}.ucover .art svg{height:100%;max-height:150px;width:auto;max-width:clamp(90px,22vw,170px)}
 @media(max-width:520px){.ucover .art{opacity:.35}}
 .umenu{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
@@ -262,8 +297,8 @@ button.lk{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <nav class="crumbs" id="crumbs"></nav>
 <div id="view"></div>
 <div class="modal" id="wel" role="dialog" aria-modal="true" aria-labelledby="welh"><div class="mbox"><h2 id="welh">Welcome to LPYCare</h2>
-<p class="lede" style="margin:6px 0 10px">Games and printables for every PATHS lesson. Here is all you need to start:</p>
-<ol style="font-weight:800;margin:0 0 12px;padding-left:22px"><li>Pick a <b>unit</b>, then a <b>lesson</b>.</li><li>Each lesson page has games, warm-ups, things to print and your slides.</li><li>Open a game on the big screen. The box beside it tells students how to answer.</li></ol>
+<p class="lede" style="margin:6px 0 10px">Categories, lesson plans, materials and site requirements for Y Care. Here is all you need to start:</p>
+<ol style="font-weight:800;margin:0 0 12px;padding-left:22px"><li>Pick a <b>category</b>, then a <b>lesson plan</b>.</li><li>Each lesson plan has a goal, Ohio standards, materials and steps.</li><li>Check the Requirements and Lanyard cards tabs at the top for site rules.</li></ol>
 <p class="note" style="margin:0 0 12px">Nothing to sign up for. Your settings stay on this device. The Help button is always at the top.</p>
 <div class="row"><button class="btn" data-act="weltour">Show me around (1 minute)</button><button class="btn ghost" data-act="weloff">I'll look around on my own</button></div></div></div>
 <div class="modal" id="adm" role="dialog" aria-modal="true" aria-labelledby="adh"><div class="mbox"><h2 id="adh">Adapt</h2><p class="lede" style="margin:0">Change how the games look and work. Settings stay on this device.</p><div id="adbody"></div><div class="row"><button class="btn" data-act="adclose">Done</button></div></div></div>
@@ -400,12 +435,23 @@ var GOODB=[["Good plan","#a3cb38",UP],["Not a good plan","#ff5a5f",DN]];
 <script src="data/unit09.js"></script>
 <script src="data/unit10.js"></script>
 <script src="data/resources.js"></script>
+<script src="data/requirements.js?v=lp1"></script>
+<script src="data/inventory.js"></script>
+<script src="data/samples.js?v=lp1"></script>
+<script src="data/visuals.js?v=2"></script>
+<script src="visuals.js?v=2"></script>
 <script>
 {
 const C=["#ff8a3d","#ffd23f","#ff5a5f","#3dc1d3","#a3cb38","#9b6bff","#4b8bff","#f78fb3","#26de81","#ffa94d"];
 const L=PE.sort((a,b)=>a.n-b.n).flatMap(u=>u.lessons.map(l=>(l.u=u,l)));
 const LN=n=>L.find(x=>x.n===n);
-const UC=u=>C[(u.n-1)%C.length];
+/* plans built from materials are stored as plans 1000+ with the category they belong to */
+function syncCustom(){const P=(typeof YS==="function"?YS().plans:null)||{};
+ Object.keys(P).forEach(k=>{const n=+k,o=P[k];if(n<1000||!o||!o.cat||LN(n))return;const u=PE.find(x=>x.n===+o.cat);if(!u)return;const l={n:n,u:u,g:[],t:"",q:"",custom:1};u.lessons.push(l);L.push(l)});
+ PE.forEach(u=>{u.lessons=u.lessons.filter(l=>!l.custom||P[l.n])});for(let i=L.length-1;i>=0;i--)if(L[i].custom&&!P[L[i].n])L.splice(i,1)}
+/* one color per category */
+const CC={1:"#f37321",2:"#1fa86a",3:"#e23d48",4:"#0f9aa8",5:"#2f6fe0",6:"#c93a9c",7:"#7a48d6",8:"#d9a400",9:"#8a5a32",10:"#5b6b7d"};
+const UC=u=>CC[u.n]||C[(u.n-1)%C.length];
 
 /* ---------- lesson data ---------- */
 const EXTRA=[{id:"res",ty:"res",t:"Lesson Resources",d:"Read-aloud books, videos and links from your lesson slides, plus a link to the slides."},{id:"move",ty:"move",t:"Stand or Sit",d:"Whole-class game for the big screen: stand for one answer, sit for the other."},{id:"sheet",ty:"sheet",t:"Printable Worksheet",d:"Turn this lesson's games into a worksheet, with an answer key."},{id:"cards",ty:"cards",t:"Cue and Response Cards",d:"Print big picture cards for the answer choices and the situations, ready to laminate."}];
@@ -454,78 +500,206 @@ let cur=null; // current game state
 
 /* ---------- views ---------- */
 function crumbs(l,g){
- const u=l&&(l.u||l);const atHome=!(location.hash||"").slice(1);$("#crumbs").innerHTML=(atHome?"":`<button data-go="" class="homeb" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>`)+(!l?"":`${l.u?`<button data-go="u${u.n}">Unit ${u.n}</button>`:""}${g?`<button data-go="l${l.n}">Lesson ${l.n}: ${esc(l.t)}</button>`:""}`)+(g&&g.ty!=="sheet"&&g.ty!=="cards"&&g.ty!=="res"?`<details class="pmenu"><summary>Print</summary><div><button data-go="l${l.n}-cards-${g.id}">Answer cards for this activity</button><button data-go="l${l.n}-sheet-${g.id}">Make it a worksheet</button></div></details>`:"")+`<button class="adapt" data-act="adopen">Adapt${AD.edit?": picture mode on":""}</button><button class="helpb" data-go="help">Help</button>`;
+ const u=l&&(l.u||l);const atHome=!(location.hash||"").slice(1);$("#crumbs").innerHTML=(atHome?"":`<button data-go="" class="homeb" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>`)+(!l?"":`${l.u?`<button data-go="u${u.n}">${esc(themeName(u))}</button>`:""}${g?`<button data-go="l${l.n}">${esc(planName(l))}: ${esc(CLEAR_PATHS?planTitle(l):l.t)}</button>`:""}`)+(g&&g.ty!=="sheet"&&g.ty!=="cards"&&g.ty!=="res"?`<details class="pmenu"><summary>Print</summary><div><button data-go="l${l.n}-cards-${g.id}">Answer cards for this activity</button><button data-go="l${l.n}-sheet-${g.id}">Make it a worksheet</button></div></details>`:"")+`${SHOW_ADAPT?`<button class="adapt" data-act="adopen">Adapt${AD.edit?": picture mode on":""}</button>`:""}${(()=>{const u0=PE.find(x=>x.n===TOP_THEME);return u0?`<button class="reqb" data-go="u${u0.n}">${esc(themeName(u0))}</button>`:""})()}<button class="${PE.find(x=>x.n===TOP_THEME)?"reqb2":"reqb"}" data-go="lanyards">Lanyard cards</button><button class="reqb2" data-go="visuals">Visuals</button><button class="reqb2" data-go="req">Requirements</button><button class="helpb" data-go="help">Help</button>`;
 }
 function startHere(){if(store.get("hidestart",false))return `<p class="noprint" style="margin:10px 0 0"><button class="starthide" data-act="showstart">Show "Start here"</button></p>`;
  return `<section class="start noprint" aria-label="Start here"><h2>Start here</h2><p>New to LPYCare? Pick what you want to do today.</p>
  <div class="sgrid">
-  <div class="scard"><h3>Teach a lesson</h3><ol><li>Pick a unit below.</li><li>Pick the lesson you are on.</li><li>Go top to bottom: a warm-up, a game, a closing.</li></ol><button class="btn" data-act="tour">Show me how</button></div>
+  ${CLEAR_PATHS?`<div class="scard"><h3>Build from materials</h3><ol><li>Pick a category below. It opens on its materials.</li><li>Tap Build an activity on an item, or pick a few and build with all of them.</li><li>Fill in the goal, standards, steps and notes.</li></ol><button class="btn" data-go="u1">Open Art supplies</button></div><div class="scard"><h3>See the lesson plans</h3><p>Each category has a Lesson plans tab with every plan built for it. Each material shows which plans use it.</p><button class="btn" data-go="u1-plans">See art lesson plans</button></div><div class="scard"><h3>Site rules and cards</h3><p>Licensing and Step Up To Quality, plus lanyard cards for every location.</p><button class="btn" data-go="req">Open requirements</button></div>`:`<div class="scard"><h3>Teach a lesson</h3><ol><li>Pick a category below.</li><li>Pick a lesson plan.</li><li>Go top to bottom: a warm-up, a game, a closing.</li></ol><button class="btn" data-act="tour">Show me how</button></div>
   <div class="scard"><h3>Play one game</h3><p>Open a lesson and tap a game. Put it on the big screen. Read it, the class answers, then tap the answer.</p><button class="btn" data-go="l1-goodrule">Try a sample game</button></div>
-  <div class="scard"><h3>Print something</h3><p>Every lesson has a worksheet with an answer key, plus cue and answer cards to laminate.</p><button class="btn" data-go="cards">Open the card library</button></div>
+  <div class="scard"><h3>Print something</h3><p>Every lesson has a worksheet with an answer key, plus cue and answer cards to laminate.</p><button class="btn" data-go="cards">Open the card library</button></div>`}
  </div>
- <details class="howto"><summary>What do the words on this site mean?</summary><ul>
+ ${CLEAR_PATHS?"":`<details class="howto"><summary>What do the words on this site mean?</summary><ul>
   <li><b>Game:</b> a sort (tap the group it goes in) or a pick-the-answer question. Works on a big screen or a tablet.</li>
   <li><b>Stand or Sit:</b> a whole-class game. Stand for one answer, sit for the other.</li>
   <li><b>How students answer:</b> say it, hold up a card, thumbs, fingers, move to a corner and more. Only ways that fit the game are offered.</li>
-  <li><b>Cue cards</b> show the question. <b>Answer cards</b> (response cards) are what students hold up.</li>
-  <li><b>Adapt:</b> picture supports, bigger text, read aloud, and fewer choices (field of 2, 3 or 4).</li></ul></details>
+  <li><b>Cue cards</b> show the question. <b>Answer cards</b> (response cards) are what students hold up.</li></ul></details>`}
  <button class="starthide" data-act="hidestart">Hide "Start here"</button></section>`}
 function home(){
+ setCat(null);
  crumbs();
- V().innerHTML=startHere()+`<h2 class="lsec" style="margin-top:6px">Pick a unit</h2><div class="grid">${PE.map(u=>{const n=u.lessons.reduce((a,l)=>a+l.g.length+2,0);const T=UT[u.n]||UT[1];return `<button data-go="u${u.n}" class="tile utile" style="background:${T.bg};color:#13201f;padding-right:96px"><span aria-hidden="true" style="position:absolute;right:10px;top:12px;width:76px">${T.art}</span><span class="num" style="background:${UC(u)}">${u.n}</span><h3>${esc(u.t)}</h3><p>${esc(u.d)}</p><span class="stars"><span class="chip">Lessons ${u.lessons[0].n} to ${u.lessons[u.lessons.length-1].n}</span></span></button>`}).join("")}</div>`;
+ V().innerHTML=startHere()+`<p class="noprint row" style="margin:6px 0 0;gap:8px;flex-wrap:wrap"><button class="btn alt" data-go="req">Y Care requirements: licensing and Step Up To Quality</button><button class="btn alt" data-go="lanyards">Lanyard cards for each site</button><button class="btn alt" data-go="visuals">Visuals: space signs, staff sheets and ratio charts</button></p><h2 class="lsec" style="margin-top:6px">Pick a category</h2><div class="grid">${PE.filter(u=>u.n!==TOP_THEME).map(u=>{const n=u.lessons.reduce((a,l)=>a+l.g.length+2,0);const T=UT[u.n]||UT[1];return `<button data-go="u${u.n}" class="tile utile" style="background:${T.bg};color:#13201f;padding-right:96px;box-shadow:inset 0 12px 0 ${UC(u)},7px 7px 0 var(--line)"><span aria-hidden="true" style="position:absolute;right:10px;top:12px;width:76px">${T.art}</span><span class="num" style="background:${UC(u)};color:#fff">${u.n}</span><b class="tname" data-bind="tn:${u.n}">${esc(themeName(u))}</b>${CLEAR_PATHS?(THM(u).sub?`<h3 data-bind="tf:${u.n}:sub">${esc(THM(u).sub)}</h3>`:"")+(THM(u).desc?`<p data-bind="tf:${u.n}:desc">${esc(THM(u).desc)}</p>`:""):`<h3 data-bind="u:${u.n}:t">${esc(u.t)}</h3><p data-bind="u:${u.n}:d">${esc(u.d)}</p>`}<span class="stars">${THM(u).tag?`<span class="chip ttag ttag-${THM(u).tag}">${tagName(THM(u).tag)}</span>`:""}<span class="chip">${THM(u).when?esc(THM(u).when)+" · ":""}${u.lessons.length} lesson plans</span>${areaOf(u)?`<span class="chip">${invFor(areaOf(u)).length} materials</span>`:""}</span></button>`}).join("")}</div>`;
 }
 /* ---------- unit opening pages ----------
    Each unit has its own look (UT) and a menu: Lessons, Slides, Games, Print,
    Books & videos, Planner. Slides are Caitlin's own Canva decks (DECKS / SLIDE). */
 const UT={
- 1:{look:"board",bg:"#ffcf7a",pal:["#ff8a3d","#ffd23f","#ff5a5f","#3dc1d3","#a3cb38","#9b6bff"],art:'<svg viewBox="0 0 120 100"><rect x="6" y="8" width="108" height="70" rx="6" fill="#2f5d50" stroke="#13201f" stroke-width="4"/><path d="M20 30h40M20 44h60M20 58h30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><rect x="30" y="78" width="60" height="8" fill="#7a4b1e" stroke="#13201f" stroke-width="3"/></svg>'},
- 2:{look:"signals",bg:"#c9f0d8",pal:["#ff5a5f","#ffd23f","#26de81"],art:'<svg viewBox="0 0 60 130"><rect x="8" y="4" width="44" height="122" rx="12" fill="#2b2b2b" stroke="#13201f" stroke-width="4"/><circle cx="30" cy="28" r="13" fill="#ff5a5f"/><circle cx="30" cy="65" r="13" fill="#ffd23f"/><circle cx="30" cy="102" r="13" fill="#26de81"/></svg>'},
- 3:{look:"faces",bg:"#ffe3ef",pal:["#ffd23f","#4b8bff","#f78fb3","#9b6bff","#ff5a5f","#26de81"],art:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#ffd23f" stroke="#13201f" stroke-width="5"/><circle cx="42" cy="50" r="6" fill="#13201f"/><circle cx="78" cy="50" r="6" fill="#13201f"/><path d="M38 74q22 20 44 0" fill="none" stroke="#13201f" stroke-width="5" stroke-linecap="round"/></svg>'},
- 4:{look:"stones",bg:"#d6efff",pal:["#ff8a3d","#3dc1d3","#9b6bff","#a3cb38"],art:'<svg viewBox="0 0 110 130"><path d="M55 8c26 0 42 20 42 44 0 26-22 40-42 46-20-6-42-20-42-46C13 28 29 8 55 8z" fill="#ff5a5f" stroke="#13201f" stroke-width="5"/><path d="M55 98v28" stroke="#13201f" stroke-width="3"/><path d="M40 34q6-10 16-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'},
- 5:{look:"chain",bg:"#fff1c2",pal:["#f78fb3","#4b8bff","#26de81","#ffa94d","#9b6bff"],art:'<svg viewBox="0 0 150 100"><circle cx="40" cy="28" r="16" fill="#ffd23f" stroke="#13201f" stroke-width="4"/><circle cx="110" cy="28" r="16" fill="#f78fb3" stroke="#13201f" stroke-width="4"/><path d="M20 96V60q0-14 20-14t20 14l15 6 15-6q0-14 20-14t20 14v36" fill="#3dc1d3" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/></svg>'},
- 6:{look:"waves",bg:"#dfe6ff",pal:["#9b6bff","#4b8bff","#3dc1d3","#ff8a3d","#f78fb3"],art:'<svg viewBox="0 0 140 90"><path d="M4 50q17-26 34 0t34 0 34 0 34 0v36H4z" fill="#4b8bff" stroke="#13201f" stroke-width="4"/><path d="M4 30q17-26 34 0t34 0 34 0 34 0" fill="none" stroke="#9b6bff" stroke-width="6" stroke-linecap="round"/></svg>'},
- 7:{look:"notebook",bg:"#e8f7d4",pal:["#26de81"],art:'<svg viewBox="0 0 110 120"><rect x="10" y="6" width="90" height="108" rx="6" fill="#fffdf5" stroke="#13201f" stroke-width="4"/><path d="M30 6v108" stroke="#ef8a8a" stroke-width="3"/><path d="M38 36h50M38 56h50M38 76h40" stroke="#4b8bff" stroke-width="4" stroke-linecap="round"/><path d="M56 98l6-6 6 6-6 8z" fill="#ff5a5f"/></svg>'},
- 8:{look:"boxes",bg:"#fde2d4",pal:["#ff5a5f","#4b8bff","#26de81","#ffd23f"],art:'<svg viewBox="0 0 120 120"><rect x="14" y="50" width="92" height="62" fill="#9b6bff" stroke="#13201f" stroke-width="5"/><rect x="8" y="34" width="104" height="22" fill="#9b6bff" stroke="#13201f" stroke-width="5"/><path d="M60 34v78" stroke="#ffd23f" stroke-width="12"/><path d="M60 34q-30-30-30-8t30 8q30-30 30-8t-30 8" fill="#ffd23f" stroke="#13201f" stroke-width="4"/></svg>'},
- 9:{look:"lockers",bg:"#e3eef2",pal:["#4b8bff","#ff8a3d","#26de81","#9b6bff"],art:'<svg viewBox="0 0 120 120"><path d="M30 30q0-20 30-20t30 20v80H30z" fill="#ff8a3d" stroke="#13201f" stroke-width="5"/><rect x="40" y="60" width="40" height="30" rx="6" fill="#ffd23f" stroke="#13201f" stroke-width="4"/><path d="M45 30h30" stroke="#13201f" stroke-width="4"/></svg>'},
- 10:{look:"quilt",bg:"#ffe0e6",pal:["#ffb3c1","#bde0fe","#caffbf","#fdffb6"],art:'<svg viewBox="0 0 120 110"><path d="M60 104C20 76 6 56 6 36 6 18 20 6 36 6c11 0 19 6 24 14C65 12 73 6 84 6c16 0 30 12 30 30 0 20-14 40-54 68z" fill="#ff5a5f" stroke="#13201f" stroke-width="5"/></svg>'}
+ 1:{look:"board",bg:"#ffe2cc",pal:["#ffb37a","#ffffff"],art:'<svg viewBox="0 0 120 110"><path d="M60 8C28 8 6 30 6 56c0 22 16 36 34 36 10 0 12-8 8-14-4-7 0-14 10-14h14c22 0 40-12 40-30C112 20 88 8 60 8z" fill="#ffe9c2" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><circle cx="34" cy="44" r="8" fill="#ff5a5f" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><circle cx="56" cy="28" r="8" fill="#ffd23f" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><circle cx="82" cy="30" r="8" fill="#4b8bff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><circle cx="96" cy="52" r="7" fill="#26de81" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M70 104l32-46" stroke="#13201f" stroke-width="10" stroke-linecap="round"/><path d="M70 104l32-46" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/></svg>'},
+ 2:{look:"signals",bg:"#d3f3e2",pal:["#7fd9ab","#ffffff"],art:'<svg viewBox="0 0 120 120"><path d="M18 30h24c-6-14 4-22 12-22s18 8 12 22h24v24c14-6 22 4 22 12s-8 18-22 12v24H66c6-14-4-22-12-22s-18 8-12 22H18V78c14 6 22-4 22-12s-8-18-22-12z" fill="#26de81" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/></svg>'},
+ 3:{look:"faces",bg:"#ffdcde",pal:["#f5939a","#ffffff"],art:'<svg viewBox="0 0 120 120"><rect x="10" y="70" width="44" height="40" rx="3" fill="#4b8bff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><rect x="60" y="70" width="44" height="40" rx="3" fill="#ffd23f" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><rect x="34" y="28" width="44" height="40" rx="3" fill="#ff5a5f" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M56 6l20 20H36z" fill="#26de81" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M24 84h16M74 84h16M48 42h16" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>'},
+ 4:{look:"stones",bg:"#cff0f3",pal:["#6fd0da","#ffffff"],art:'<svg viewBox="0 0 120 120"><path d="M20 86c0-40 30-66 70-66-2 42-26 70-70 66z" fill="#7bd389" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M26 84C46 64 60 50 82 30" stroke="#13201f" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="74" cy="72" r="22" fill="#e6f7ff" fill-opacity=".85" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M90 88l20 20" stroke="#13201f" stroke-width="10" stroke-linecap="round"/></svg>'},
+ 5:{look:"chain",bg:"#dce7ff",pal:["#8eb0f2","#ffffff"],art:'<svg viewBox="0 0 130 100"><path d="M65 20C50 10 26 8 8 12v72c18-4 42-2 57 8z" fill="#fff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M65 20c15-10 39-12 57-8v72c-18-4-42-2-57 8z" fill="#fff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M65 20v72" stroke="#13201f" stroke-width="4"/><path d="M20 30h32M20 44h32M20 58h26M78 30h32M78 44h32M78 58h26" stroke="#4b8bff" stroke-width="4" stroke-linecap="round"/></svg>'},
+ 6:{look:"waves",bg:"#f8dbef",pal:["#e58fca","#ffffff"],art:'<svg viewBox="0 0 120 110"><path d="M10 40l24 18 26-40 26 40 24-18-10 56H20z" fill="#ffd23f" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><rect x="20" y="88" width="80" height="14" rx="3" fill="#f78fb3" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="18" r="7" fill="#ff5a5f" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="40" r="6" fill="#4b8bff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="40" r="6" fill="#4b8bff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/></svg>'},
+ 7:{look:"notebook",bg:"#e7dcfa",pal:["#b399ec","#ffffff"],art:'<svg viewBox="0 0 120 120"><path d="M44 88V24l60-12v64" fill="none" stroke="#13201f" stroke-width="6" stroke-linejoin="round"/><path d="M44 24l60-12v16L44 40z" fill="#13201f"/><ellipse cx="32" cy="90" rx="16" ry="12" fill="#9b6bff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><ellipse cx="92" cy="78" rx="16" ry="12" fill="#9b6bff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/></svg>'},
+ 8:{look:"boxes",bg:"#fff0bf",pal:["#f2cf55","#ffffff"],art:'<svg viewBox="0 0 130 110"><rect x="8" y="14" width="114" height="72" rx="12" fill="#ffd23f" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="24" width="28" height="24" rx="3" fill="#bfe6ff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><rect x="52" y="24" width="28" height="24" rx="3" fill="#bfe6ff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><rect x="86" y="24" width="26" height="24" rx="3" fill="#bfe6ff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M8 60h114" stroke="#13201f" stroke-width="4"/><circle cx="34" cy="88" r="12" fill="#2b2b2b" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><circle cx="96" cy="88" r="12" fill="#2b2b2b" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><circle cx="34" cy="88" r="4" fill="#ddd"/><circle cx="96" cy="88" r="4" fill="#ddd"/></svg>'},
+ 9:{look:"lockers",bg:"#f1e3d6",pal:["#c79a72","#ffffff"],art:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ff8a3d" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M10 60h100M60 10v100" stroke="#13201f" stroke-width="4"/><path d="M26 24c16 20 16 52 0 72M94 24c-16 20-16 52 0 72" fill="none" stroke="#13201f" stroke-width="4"/></svg>'},
+ 10:{look:"quilt",bg:"#e3e8ef",pal:["#a8b4c2","#ffffff"],art:'<svg viewBox="0 0 120 120"><rect x="10" y="22" width="100" height="88" rx="8" fill="#fff" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M10 46h100" stroke="#13201f" stroke-width="4"/><rect x="10" y="22" width="100" height="24" rx="8" fill="#ff5a5f" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M34 12v20M86 12v20" stroke="#13201f" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="78" r="14" fill="#ffd23f" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/><path d="M60 54v6M60 96v6M36 78h6M78 78h6M43 61l4 4M73 91l4 4M77 61l-4 4M47 91l-4 4" stroke="#13201f" stroke-width="4" stroke-linecap="round"/></svg>'}
 };
 const FACE=["M34 46q16 14 32 0","M34 52q16-12 32 0","M36 48h28","M34 44q8 10 16 0t16 0","M40 50a10 8 0 1 0 20 0a10 8 0 1 0 -20 0","M34 50q16 6 32-4"];
-const UVIEWS=[["","Lessons"],["slides","Slides"],["games","Games"],["print","Print and cards"],["books","Books and videos"],["plan","Lesson Planner"]];
+const UVIEWS=[["","Materials"],["plans","Lesson plans"],["slides","Slides"],["games","Games"],["print","Print and cards"],["books","Books and videos"],["plan","Lesson Planner"]];
 function deckFor(l){const s=SLIDE[l.n];return s?{url:DECKS[s[0]],slide:s[1],name:DECKNAME[s[0]]}:{url:"",slide:0,name:""}}
+/* ---------- themes (day / week / idea) and lesson plans ---------- */
+const YS=()=>(window.YCH_EDIT&&window.YCH_EDIT.site)||window.YCH_SITE||{};
+const THM=u=>((YS().themes||{})[u.n])||{};
+/* a plan is the sample (data/samples.js) with whatever has been typed on the site on top. nosample: the sample was cleared */
+const SMP=l=>(window.YCH_SAMPLES||{})[l.n]||null;
+const PLN=l=>{const o=((YS().plans||{})[l.n])||{},s=SMP(l);return s&&!o.nosample?{...s,...o}:o};
+const EDITING=()=>document.documentElement.classList.contains("pe-on");
+/* Page edits are saved by position. Anything drawn only while editing (or only while viewing) leaves this hidden
+   placeholder in the other view, so both views count the same pieces and edits land on the right one. */
+const PH=(t="div")=>`<${t} class="ych-ph" aria-hidden="true"></${t}>`;
+const TAGS=[["","No tag"],["day","Theme day"],["week","Theme week"],["idea","Idea"]];
+const tagName=k=>(TAGS.find(t=>t[0]===k&&k)||[,""])[1];
+/* PATHS content is cleared: themes keep their lesson plan cards, each plan starts as a blank template */
+const CLEAR_PATHS=true;if(CLEAR_PATHS)document.documentElement.classList.add("no-paths");
+const planTitle=l=>PLN(l).title||"Lesson plan";
+/* this theme lives in the top bar instead of the Home grid */
+const TOP_THEME=10;
+const THEME_NAMES={1:"Art supplies",2:"Manipulative materials and equipment",3:"Blocks",4:"Science-nature materials",5:"Language arts materials and equipment",6:"Pretend or dramatic play materials",7:"Music equipment",8:"Transportation materials and equipment",9:"Sports and gross motor equipment",10:"School Days Out"};
+const baseName=u=>THEME_NAMES[u.n]||"Category "+u.n;
+function themeName(u){const nm=THM(u).name;if(nm)return nm;try{const E=window.PageEditor&&window.PageEditor.data(),p=E&&E.pages&&E.pages["u"+u.n],d=p&&p.el&&p.el["v.0.0"];if(d&&d.t)return d.t}catch(e){}return baseName(u)}
+const planNo=l=>l.u.lessons.indexOf(l)+1;
+const planName=l=>PLN(l).name||"Plan "+planNo(l);
+function themeLine(u){const t=THM(u),bits=[];if(t.tag)bits.push(`<span class="chip ttag ttag-${t.tag}">${tagName(t.tag)}</span>`);if(t.when)bits.push(esc(t.when));bits.push(`${u.lessons.length} lesson plan${u.lessons.length===1?"":"s"}`);return bits.join(" · ")}
+const PF=[["goal","Goal","What should they learn or practice?"],["std","Ohio standards","Standard codes this plan covers"],["time","How long","Like 45 min, or 2 hr 15 min"],["mat","Materials","One item per line"],["steps","Steps","One step per line"],["notes","Notes","Anything else to remember"]];
+function pfield(kind,n,key,lab,ph,val){return `<div class="pf"><b>${lab}</b><div class="pfin pe-free" contenteditable="true" spellcheck="true" data-pf="${kind}|${n}|${key}" data-ph="${esc(ph)}">${esc(val||"")}</div></div>`}
+function themeBox(u){if(!EDITING())return PH();const t=THM(u);
+ return `<div class="tbox pe-free noprint"><b>Category type</b><div class="row">${TAGS.map(([k,lab])=>`<button type="button" class="btn ${(t.tag||"")===k?"":"ghost"}" data-tag="${u.n}|${k}" aria-pressed="${(t.tag||"")===k}">${lab}</button>`).join("")}</div>${pfield("themes",u.n,"when","When (optional)","Like Dec 22 to Jan 2, or Monday",t.when)}<p class="note">Tap the big header above to rename the category. Each card below is one lesson plan.</p></div>`}
+function planBox(l){const P0=PLN(l),ed=EDITING();
+ if(ed)return `<section class="pbox pe-free" id="ls-plan"><h3 class="lsec">Lesson plan</h3><div class="pgrid">${PF.map(([k,lab,ph])=>pfield("plans",l.n,k,lab,ph,P0[k])).join("")}</div>${matPicker(l)}<p class="note">Tap a box to type. It saves when you tap off.</p></section>`;
+ const has=PF.filter(([k])=>P0[k]);if(!has.length)return "";
+ const lines=v=>String(v).split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ return `<section class="pbox" id="ls-plan"><h3 class="lsec">Lesson plan</h3><div class="pgrid">${has.map(([k,lab])=>`<div class="pf${k==="steps"||k==="notes"?" pfw":""}"><b>${lab}</b>${k==="steps"?`<ol>${lines(P0[k]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:k==="mat"?`<ul>${lines(P0[k]).map(x=>{const it=invItem(x);return `<li>${esc(x)}${it&&it.s?`<small class="inv-safe">Safety: ${esc(it.s)}</small>`:""}</li>`}).join("")}</ul>`:k==="std"?`<p class="stdchips">${String(P0[k]).split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).map(c=>`<span class="chip">${esc(c)}</span>`).join(" ")}</p>`:k==="notes"?lines(P0[k]).map(x=>`<p>${esc(x)}</p>`).join(""):`<p>${esc(P0[k])}</p>`}</div>`).join("")}</div></section>`}
+const RQNAV=[["quick","Quick answer"],["who","Who sets what"],["lic","Licensing"],["sutq","Step Up To Quality"],["endorse","Endorsement"],["move","Physical activity"],["quality","Quality self-check"],["plan","Lesson plans"],["sched","Schedules"],["tpl","Weekly template"],["src","Sources"]];
+function reqPage(go){crumbs();setCat(null);redraw=null;const R=window.REQ;if(!R){V().innerHTML=`<p class="lede">The requirements didn't load. Refresh the page.</p>`;return}
+ V().innerHTML=`<section class="ucover rqcover" style="background:var(--soft,#e6f3fb)"><div class="unum long">Y Care requirements</div><h2>Licensing and Step Up To Quality</h2><p>What each Y Care site needs for licensing, and what Step Up To Quality adds.</p><p class="tline" style="font-weight:700;opacity:.85">Last updated ${esc(R.updated)}</p></section>
+ <nav class="umenu noprint" aria-label="Requirements sections">${RQNAV.map(([k,t])=>`<button data-jump="rq-${k}">${t}</button>`).join("")}</nav>
+ ${R.secs.map(x=>`<section class="card rqsec" id="rq-${x.id}"><h3 class="lsec">${esc(x.t)}</h3>${x.id==="tpl"?`<p class="noprint"><button class="btn" data-act="rqprint">Print this template</button></p>`:""}<div class="rqbody">${x.h}</div></section>`).join("")}`;
+ const QA=store.get("qa",{});V().querySelectorAll("[data-qa]").forEach(c=>{c.checked=!!QA[c.dataset.qa];c.addEventListener("change",()=>{const q=store.get("qa",{});if(c.checked)q[c.dataset.qa]=1;else delete q[c.dataset.qa];store.set("qa",q)})});
+ window.scrollTo(0,0);if(go){const el=document.getElementById("rq-"+go);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),60)}}
+function rqPrint(id){const s=document.getElementById(id||"rq-tpl");if(!s)return;const w=window.open("","_blank");if(!w){window.print();return}
+ w.document.write(`<!DOCTYPE html><html><head><title>${id?"Quality self-check":"Weekly lesson plan template"}</title><style>.qa-it{display:flex;gap:8px;margin:5px 0}.qa-it input{width:16px;height:16px}h4{margin:14px 0 4px}body{font:14px Arial,sans-serif;margin:24px;color:#13201f}h3{font-size:20px;margin:0 0 10px}.noprint{display:none}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #13201f;padding:6px;vertical-align:top;text-align:left}td{height:44px}td:first-child{width:22%;font-weight:700}.rq-blank{display:inline-block;min-width:140px;border-bottom:1px solid #13201f}p{margin:8px 0}</style></head><body>${s.innerHTML}</body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),300)}
+function wireThemeEdits(){const v=V();if(!v)return;
+ v.querySelectorAll("[data-pf]").forEach(el=>{el.addEventListener("blur",()=>{const [kind,n,key]=el.dataset.pf.split("|");const val=el.innerText.replace(/ /g," ").replace(/\n{3,}/g,"\n\n").trim();if(window.YCH_EDIT&&window.YCH_EDIT.setMeta)window.YCH_EDIT.setMeta(kind,n,key,val);if(kind==="site"){window.INV_LIVE=null;setTimeout(invLive,300)}})});
+ v.querySelectorAll("[data-matpick]").forEach(sl=>sl.addEventListener("change",()=>{const c=sl.value;if(!c)return;const n=sl.dataset.matpick,f=v.querySelector(`[data-pf="plans|${n}|mat"]`);const cur=(f?f.innerText:"").trim();const list=cur?cur.split(/\n+/).map(x=>x.trim()).filter(Boolean):[];if(!list.includes(c))list.push(c);const val=list.join("\n");if(f)f.textContent=val;if(window.YCH_EDIT&&window.YCH_EDIT.setMeta)window.YCH_EDIT.setMeta("plans",n,"mat",val);sl.value=""}));
+ v.querySelectorAll("[data-tag]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const [n,k]=b.dataset.tag.split("|");if(window.YCH_EDIT&&window.YCH_EDIT.setMeta)window.YCH_EDIT.setMeta("themes",n,"tag",k);route()}));}
+/* ---------- materials from the School-Age Master Inventory ---------- */
+const INV_SHEET="https://docs.google.com/spreadsheets/d/1GyNum1N6WLUElXXPbYKrKUEBrmUa9HN-Lqsc2d92ExE/edit";
+const invCsvUrl=()=>{const s=YS().site;return (s&&s.inv&&s.inv.csv)||""};
+const INVR=()=>window.INV_LIVE||window.INV||[];
+const areaOf=u=>THEME_NAMES[u.n]&&u.n!==TOP_THEME?THEME_NAMES[u.n]:"";
+const invFor=a=>INVR().filter(x=>x.a===a),invAlso=a=>INVR().filter(x=>x.a!==a&&String(x.b||"").split(/,\s*/).includes(a));
+const invItem=t=>{t=String(t).trim().toLowerCase();return INVR().find(x=>x.i.toLowerCase()===t)};
+function csvRows(s){const out=[];let row=[],f="",q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&s[i+1]==="\n")i++;row.push(f);out.push(row);row=[];f=""}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
+async function invLive(){const u=invCsvUrl();if(!u)return;try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)return;const R=csvRows(await r.text());const H=R[0].map(x=>x.trim().toLowerCase());const k=n=>H.indexOf(n);
+ const L=R.slice(1).filter(r=>r[k("item")]).map(r=>({a:r[k("area")]||"",b:r[k("also fits")]||"",t:(/^consumables?$/i.test((r[k("type")]||"").trim())?"Single-use":r[k("type")]||""),i:r[k("item")],age:r[k("age range")]||"",s:r[k("safety considerations")]||"",q:r[k("quantity")]||"",c:r[k("condition")]||"",w:r[k("storage location")]||"",site:r[k("site")]||"",n:r[k("needs / purchase")]||"",low:r[k("low stock")]||""}));
+ if(L.length){window.INV_LIVE=L;if(/^#(u\d+|l\d+|$)/.test(location.hash||"#"))try{(redraw||route)()}catch(e){route()}}}catch(e){}}
+function matTable(list){const types=[...new Set(list.map(x=>x.t||"Other"))];
+ return types.map(t=>`<h4 class="lsub">${esc(t)}</h4><div class="rq-tw"><table class="rq-t inv-t"><thead><tr><th>Item</th><th>Age</th><th>On hand</th><th>Where</th><th>Safety</th></tr></thead><tbody>${list.filter(x=>(x.t||"Other")===t).map(x=>`<tr><td><b>${esc(x.i)}</b>${x.n&&x.n!=="Have enough"?` <span class="chip inv-need">${esc(x.n)}</span>`:""}${x.low?` <span class="chip inv-low">Low</span>`:""}</td><td>${esc(x.age||"")}</td><td>${esc([x.q,x.c].filter(Boolean).join(", "))}</td><td>${esc([x.site,x.w].filter(Boolean).join(": "))}</td><td>${esc(x.s||"")}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+function matView(u){const a=areaOf(u),ed=EDITING();
+ const live=window.INV_LIVE?`Showing the live sheet.`:`Showing the saved copy from Dec 14.${ed?" Add a live link below to show quantities, condition and where things are kept.":""}`;
+ let h=`<p class="lede">${a?`Materials for <b>${esc(a)}</b> from the School-Age Master Inventory. Licensing asks for materials from at least 5 of the 9 areas, within reach so kids can pick them and put them back.`:`${esc(themeName(u))} can pull materials from any area. Pick them in each lesson plan's Materials box.`}</p><p class="note">${live} <a href="${INV_SHEET}" target="_blank" rel="noopener">Open the inventory sheet</a></p>`;
+ if(ed)h+=`<div class="tbox pe-free noprint"><b>Live inventory link (optional)</b><p class="note">In the sheet: File, Share, Publish to web. Pick the Inventory tab and Comma-separated values (.csv), tap Publish, and paste the link here. Then quantities, condition and storage show on the site.</p>${pfield("site","inv","csv","CSV link","https://docs.google.com/spreadsheets/d/e/.../pub?gid=0&single=true&output=csv",invCsvUrl())}</div>`;else h+=PH();
+ if(a){const own=invFor(a),also=invAlso(a);h+=own.length?matTable(own):`<p class="note">No items in this area yet. Add rows to the sheet.</p>`;if(also.length)h+=`<h3 class="lsec">Also useful here</h3>`+matTable(also)}
+ else{const areas=[...new Set(INVR().map(x=>x.a))];h+=areas.map(x=>`<details class="howto"><summary>${esc(x)} (${invFor(x).length})</summary>${matTable(invFor(x))}</details>`).join("")}
+ return h}
+function matPicker(l){const a=areaOf(l.u),R=INVR();if(!R.length)return "";const areas=[...new Set(R.map(x=>x.a))].sort((x,y)=>(y===a)-(x===a));
+ return `<div class="selpick pe-free"><label><b>Add materials from the inventory</b><select data-matpick="${l.n}"><option value="">Pick an item...</option>${areas.map(x=>`<optgroup label="${esc(x)}${x===a?" (this category)":""}">${R.filter(y=>y.a===x).map(y=>`<option value="${esc(y.i)}">${esc(y.i)}</option>`).join("")}</optgroup>`).join("")}</select></label></div>`}
+let MPICK=new Set(),MQ="",MT="",MCAT=0;
+const YEd=()=>window.YCH_EDIT||null;
+function asAdmin(fn){const Y=YEd();if(Y&&Y.isAdmin&&Y.isAdmin())fn();else if(Y&&Y.askPin)Y.askPin(fn)}
+function plansUsing(item){const t=String(item).trim().toLowerCase();return L.filter(l=>String(PLN(l).mat||"").split(/\n+/).some(x=>x.trim().toLowerCase()===t))}
+function matCard(x,u){const k=esc(x.i),used=plansUsing(x.i),on=MPICK.has(x.i);
+ return `<div class="mcard${on?" on":""}" data-mitem="${k}" data-mtype="${esc(x.t||"Other")}"><label class="mpick"><input type="checkbox" data-mpick="${k}"${on?" checked":""}> Pick</label><h4>${k}</h4><p class="mmeta">${[x.t,x.age].filter(Boolean).map(esc).join(" · ")}</p>${x.s?`<p class="msafe">Safety: ${esc(x.s)}</p>`:""}${x.low?`<span class="chip inv-low">Low</span>`:""}${used.length?`<div class="mused"><b>In ${used.length} plan${used.length>1?"s":""}:</b> ${used.map(l=>`<button class="lnk" data-go="l${l.n}">${esc(planTitle(l))}</button>`).join(" ")}</div>`:""}<div class="mact"><button class="btn" data-mbuild="${k}">Build an activity</button>${u.lessons.length?`<select data-madd="${k}" aria-label="Add ${k} to a plan"><option value="">Add to a plan...</option>${u.lessons.map(l=>`<option value="${l.n}">${esc(planName(l))}: ${esc(planTitle(l))}</option>`).join("")}</select>`:""}</div></div>`}
+function mIdx(x){return INVR().indexOf(x)}
+function matRows(list,u){const types=[...new Set(list.map(x=>x.t||"Other"))];
+ return types.map(t=>`<div class="mgroup" data-mgroup="${esc(t)}"><h4 class="lsub">${esc(t)}</h4><div class="rq-tw"><table class="rq-t inv-t mtab"><thead><tr><th class="noprint">Pick</th><th>Item</th><th>Age</th><th>On hand</th><th>Where</th><th>Safety</th><th>In plans</th></tr></thead><tbody>${list.filter(x=>(x.t||"Other")===t).map(x=>{const k=esc(x.i),on=MPICK.has(x.i),n=plansUsing(x.i).length;return `<tr class="mrow${on?" on":""}" data-mitem="${k}" data-mtype="${esc(x.t||"Other")}"><td class="noprint"><input type="checkbox" data-mpick="${k}" aria-label="Pick ${k}"${on?" checked":""}></td><td><button type="button" class="mopen" data-go="u${u.n}-mi${mIdx(x)}">${k}</button>${x.n&&x.n!=="Have enough"?` <span class="chip inv-need">${esc(x.n)}</span>`:""}${x.low?` <span class="chip inv-low">Low</span>`:""}</td><td>${esc(x.age||"")}</td><td>${esc([x.q,x.c].filter(Boolean).join(", "))}</td><td>${esc([x.site,x.w].filter(Boolean).join(": "))}</td><td>${esc(x.s||"")}</td><td>${n||""}</td></tr>`}).join("")}</tbody></table></div></div>`).join("")}
+function matDetail(u,x){const a=areaOf(u),k=esc(x.i);
+ const facts=[["Area",x.a],["Also fits",x.b],["Type",x.t],["Age",x.age],["On hand",[x.q,x.c].filter(Boolean).join(", ")],["Where",[x.site,x.w].filter(Boolean).join(": ")],["Needs",x.n&&x.n!=="Have enough"?x.n:""]].filter(f=>f[1]);
+ let h=`<p class="noprint pe-free"><button class="btn ghost" data-go="u${u.n}">Back to all ${a?esc(a.toLowerCase()):"materials"}</button></p><div class="mdetail">${matCard(x,u)}<div class="tbox mfacts"><b>About this item</b><dl>${facts.map(f=>`<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join("")}</dl></div></div>`;
+ h+=`<div class="mbar noprint pe-free"${MPICK.size?"":" hidden"}><b data-mcount>${MPICK.size} picked</b><button type="button" class="btn" data-act="mbuildpick">Build an activity with these</button><button type="button" class="btn ghost" data-act="mclear">Clear</button></div>`;
+ return h}
+function matGrid(list,u){const types=[...new Set(list.map(x=>x.t||"Other"))];return types.map(t=>`<div class="mgroup" data-mgroup="${esc(t)}"><h4 class="lsub">${esc(t)}</h4><div class="mgrid pe-free">${list.filter(x=>(x.t||"Other")===t).map(x=>matCard(x,u)).join("")}</div></div>`).join("")}
+function matHome(u){const a=areaOf(u),ed=EDITING(),own=a?invFor(a):INVR(),also=a?invAlso(a):[];
+ const types=[...new Set(own.concat(also).map(x=>x.t||"Other"))];
+ const live=window.INV_LIVE?`Showing the live sheet.`:`Showing the saved copy from Dec 14.${ed?" Add a live link below to show quantities, condition and where things are kept.":""}`;
+ let h=`<p class="lede">${a?`Start from what you have. These are the <b>${esc(a)}</b> from the School-Age Master Inventory. Tap an item to see it and build an activity from it, or pick a few and build one with all of them.`:`${esc(themeName(u))} can use materials from any area. Tap an item to see it and build an activity from it, or pick a few and build one with all of them.`}</p><p class="note">${live} <a href="${INV_SHEET}" target="_blank" rel="noopener">Open the inventory sheet</a></p>`;
+ if(ed)h+=`<div class="tbox pe-free noprint"><b>Live inventory link (optional)</b><p class="note">In the sheet: File, Share, Publish to web. Pick the Inventory tab and Comma-separated values (.csv), tap Publish, and paste the link here. Then quantities, condition and storage show on the site.</p>${pfield("site","inv","csv","CSV link","https://docs.google.com/spreadsheets/d/e/.../pub?gid=0&single=true&output=csv",invCsvUrl())}</div>`;else h+=PH();
+ if(!own.length&&!also.length)return h+`<p class="note">No items in this area yet. Add rows to the sheet.</p>`;
+ h+=`<div class="mtools noprint pe-free"><input type="search" data-mq placeholder="Search materials" aria-label="Search materials" value="${esc(MQ)}"><div class="mtypes">${["",...types].map(t=>`<button type="button" class="chipb${t===MT?" on":""}" data-mt="${esc(t)}">${t?esc(t):"All"}</button>`).join("")}</div></div>`;
+ if(a){h+=matRows(own,u);if(also.length)h+=`<div class="malso"><h3 class="lsec">Also useful here</h3>${matRows(also,u)}</div>`}
+ else{const areas=[...new Set(own.map(x=>x.a))];h+=areas.map(x=>`<details class="howto marea"><summary>${esc(x)} (${invFor(x).length})</summary>${matRows(invFor(x),u)}</details>`).join("")}
+ h+=`<div class="mbar noprint pe-free"${MPICK.size?"":" hidden"}><b data-mcount>${MPICK.size} picked</b><button type="button" class="btn" data-act="mbuildpick">Build an activity with these</button><button type="button" class="btn ghost" data-act="mclear">Clear</button></div>`;
+ return h}
+function buildPlan(u,items){asAdmin(()=>{const Y=YEd();if(!Y||!Y.addPlan)return;
+ const t=items.length===0?"":items.length===1?items[0]:items.length===2?items.join(" and "):items[0]+" and "+(items.length-1)+" more";
+ const n=Y.addPlan({cat:String(u.n),title:t?"Activity with "+t:"New activity",mat:items.join("\n")});if(!n)return;
+ MPICK.clear();syncCustom();try{if(window.PageEditor&&!EDITING())window.PageEditor.setOn(true)}catch(e){}
+ if(location.hash==="#l"+n)route();else location.hash="l"+n;setTimeout(route,80)})}
+function addToPlan(n,item){asAdmin(()=>{const Y=YEd();if(!Y||!Y.setMeta)return;const cur=String((LN(+n)?PLN(LN(+n)):{}).mat||"");const list=cur.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(!list.some(x=>x.toLowerCase()===item.toLowerCase()))list.push(item);Y.setMeta("plans",n,"mat",list.join("\n"));route()})}
+function mFilter(){const v=V();if(!v)return;const q=MQ.trim().toLowerCase();
+ v.querySelectorAll(".mrow").forEach(c=>{const ok=(!MT||c.dataset.mtype===MT)&&(!q||c.dataset.mitem.toLowerCase().includes(q)||c.dataset.mtype.toLowerCase().includes(q));c.style.display=ok?"":"none"});
+ v.querySelectorAll(".mgroup").forEach(g=>{g.style.display=[...g.querySelectorAll(".mrow")].some(c=>c.style.display!=="none")?"":"none"});
+ v.querySelectorAll(".malso").forEach(g=>{g.style.display=[...g.querySelectorAll(".mrow")].some(c=>c.style.display!=="none")?"":"none"});
+ if(q||MT)v.querySelectorAll("details.marea").forEach(d=>{d.open=[...d.querySelectorAll(".mrow")].some(c=>c.style.display!=="none")})}
+function mBar(){const v=V(),b=v&&v.querySelector(".mbar");if(!b)return;b.hidden=!MPICK.size;const c=b.querySelector("[data-mcount]");if(c)c.textContent=MPICK.size+" picked"}
+function wireMat(u){const v=V();if(!v)return;
+ const nb=v.querySelector('[data-act="newplan"]');if(nb)nb.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();buildPlan(u,[])});
+ if(!v.querySelector("[data-mitem]"))return;
+ const q=v.querySelector("[data-mq]");if(q)q.addEventListener("input",()=>{MQ=q.value;mFilter()});
+ v.querySelectorAll("[data-mt]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();MT=b.dataset.mt;v.querySelectorAll("[data-mt]").forEach(x=>x.classList.toggle("on",x===b));mFilter()}));
+ v.querySelectorAll("[data-mpick]").forEach(c=>c.addEventListener("change",()=>{const it=c.dataset.mpick;if(c.checked)MPICK.add(it);else MPICK.delete(it);v.querySelectorAll(`[data-mpick="${CSS.escape(it)}"]`).forEach(x=>{x.checked=c.checked;x.closest("[data-mitem]").classList.toggle("on",c.checked)});mBar()}));
+ v.querySelectorAll("[data-mbuild]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const it=b.dataset.mbuild;const items=MPICK.size&&MPICK.has(it)?[...MPICK]:[it];buildPlan(u,items)}));
+ v.querySelectorAll("[data-madd]").forEach(s=>s.addEventListener("change",()=>{if(!s.value)return;const n=+s.value,it=s.dataset.madd;s.value="";addToPlan(n,it)}));
+ const bp=v.querySelector('[data-act="mbuildpick"]');if(bp)bp.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(MPICK.size)buildPlan(u,[...MPICK])});
+ const cl=v.querySelector('[data-act="mclear"]');if(cl)cl.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();MPICK.clear();v.querySelectorAll("[data-mpick]").forEach(x=>{x.checked=false;x.closest("[data-mitem]").classList.remove("on")});mBar()});
+ mFilter()}
+function setCat(u){const v=V();if(!v)return;const c=u?UC(u):"";v.classList.toggle("catc",!!c);if(c){v.style.setProperty("--cat",c);v.style.setProperty("--catbg",(UT[u.n]||UT[1]).bg)}else{v.style.removeProperty("--cat");v.style.removeProperty("--catbg")}}
 function lessonCard(u,l,i){const T=UT[u.n]||UT[1],c=T.pal[i%T.pal.length],r=((i*37)%7-3)*.8,s=l.g.filter(g=>best[l.n+'-'+g.id]!==undefined).length;
  const face=T.look==="faces"?`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="${c}" stroke="#13201f" stroke-width="5"/><circle cx="36" cy="40" r="5" fill="#13201f"/><circle cx="64" cy="40" r="5" fill="#13201f"/><path d="${FACE[i%FACE.length]}" transform="translate(0 20)" fill="none" stroke="#13201f" stroke-width="5" stroke-linecap="round"/></svg>`:"";
- return `<button class="lk" data-go="l${l.n}" style="--c:${c};--r:${r}deg;animation-delay:${i*.05}s">${face}<span class="n">${T.look==="notebook"?l.n:"Lesson "+l.n}</span><h4>${esc(l.t)}</h4><p>${esc(l.q)}</p><div class="meta">${s} of ${l.g.length} played</div></button>`}
+ return `<button class="lk" data-go="l${l.n}" style="--c:${c};--r:${r}deg;animation-delay:${i*.05}s">${face}<span class="n" data-pe-o="${T.look==="notebook"?l.n:"Lesson "+l.n}" data-bind="pn:${l.n}">${PLN(l).name?esc(PLN(l).name):T.look==="notebook"?i+1:"Plan "+(i+1)}</span>${CLEAR_PATHS?`<h4 data-bind="pf:${l.n}:title">${esc(planTitle(l))}</h4><p>${esc(PLN(l).goal||"")}</p><div class="meta">${esc(PLN(l).time||"")}</div>`:`<h4 data-bind="l:${l.n}:t">${esc(l.t)}</h4><p data-bind="l:${l.n}:q">${esc(l.q)}</p><div class="meta">${PLN(l).time?esc(PLN(l).time)+" · ":""}${s} of ${l.g.length} played</div>`}</button>`}
 function unit(u,view){
- crumbs(u);const T=UT[u.n]||UT[1],v=view||"",dk=DECKS[u.n];
- const menu=`<nav class="umenu noprint" aria-label="Unit ${u.n} menu">${UVIEWS.map(([k,t])=>`<button data-go="u${u.n}${k?"-"+k:""}"${k===v?' class="on" aria-current="page"':""}>${t}</button>`).join("")}</nav>`;
- const cover=`<section class="ucover" style="background:${T.bg}"><div class="unum">Unit ${u.n}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p><p style="font-weight:700;opacity:.8">Lessons ${u.lessons[0].n} to ${u.lessons[u.lessons.length-1].n}</p><span class="art" aria-hidden="true">${T.art}</span></section>`;
+ crumbs(u);const T=UT[u.n]||UT[1],mi=/^mi\d+$/.test(view||"")?INVR()[+view.slice(2)]:null,v=(view==="mat"||/^mi\d+$/.test(view||"")?"":view)||"",dk=DECKS[u.n];setCat(u);if(MCAT!==u.n){MCAT=u.n;MPICK.clear();MQ="";MT=""}
+ const menu=`<nav class="umenu noprint" aria-label="Category menu">${UVIEWS.filter(([k])=>!CLEAR_PATHS||k===""||k==="plans").map(([k,t])=>`<button data-go="u${u.n}${k?"-"+k:""}"${k===v?' class="on" aria-current="page"':""}>${t}</button>`).join("")}</nav>`;
+ const cover=`<section class="ucover" style="background:${T.bg};box-shadow:inset 0 -14px 0 ${UC(u)},6px 6px 0 var(--line)"><div class="unum${themeName(u).length>14?" long":""}" data-pe-o="Unit ${u.n}" data-bind="tn:${u.n}">${esc(themeName(u))}</div>${CLEAR_PATHS?((THM(u).sub||EDITING())?`<h2 data-bind="tf:${u.n}:sub">${esc(THM(u).sub||"Add a subtitle")}</h2>`:PH("h2"))+((THM(u).desc||EDITING())?`<p data-bind="tf:${u.n}:desc">${esc(THM(u).desc||"Add a short description")}</p>`:PH("p")):`<h2 data-bind="u:${u.n}:t">${esc(u.t)}</h2><p data-bind="u:${u.n}:d">${esc(u.d)}</p>`}<p class="tline" style="font-weight:700;opacity:.85" data-pe-o="Lessons ${u.lessons[0].n} to ${u.lessons[u.lessons.length-1].n}">${themeLine(u)}</p><span class="art" aria-hidden="true">${T.art}</span></section>`+themeBox(u);
  let body="";
- if(!v)body=`<div class="L-${T.look}">${u.lessons.map((l,i)=>lessonCard(u,l,i)).join("")}</div>`;
+ if(!v)body=mi?matDetail(u,mi):matHome(u);
+ else if(v==="plans")body=`<p class="noprint pe-free"><button class="btn" data-act="newplan">Start a blank plan</button> <span class="note">Or go to Materials and build one from what you have.</span></p>`+(u.lessons.length?`<div class="L-${T.look}">${u.lessons.map((l,i)=>lessonCard(u,l,i)).join("")}</div>`:`<p class="note">No plans yet.</p>`);
  else if(v==="slides")body=`${dk?`<p><button class="ubig" data-watch="${u.n}:1" style="background:${T.bg}">Watch the ${esc(DECKNAME[u.n]||"unit")} slides here</button> <a class="ubig" href="${dk}" target="_blank" rel="noopener" style="background:${T.bg}">Open in Canva</a></p>`:""}<p class="lede">Your own Canva slides for this unit. Each lesson link opens the deck at the slide where that lesson starts. If Canva opens on slide 1, use the slide number shown.</p>
-  <div class="ulist">${u.lessons.map(l=>{const d=deckFor(l);return `<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b>${d.url?`<span class="chip">${esc(d.name)}, slide ${d.slide}</span><button class="lnk" data-watch="${SLIDE[l.n][0]}:${d.slide}">Watch here</button><a class="lnk" href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open at slide ${d.slide}</a>`:`<span class="chip">No slides linked</span>`}</div>`}).join("")}</div>`;
- else if(v==="games")body=u.lessons.map(l=>`<h3>Lesson ${l.n}: ${esc(l.t)}</h3><div class="ulist"><div class="urow">${l.g.map(g=>`<button class="btn" data-go="l${l.n}-${g.id}">${esc(g.t)}</button>`).join("")}<button class="btn" data-go="l${l.n}-move">Stand or Sit</button></div></div>`).join("");
- else if(v==="print")body=`<p class="lede">Worksheets and laminate-ready cue and response cards for every lesson in this unit.</p><div class="ulist">${u.lessons.map(l=>`<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b><button class="btn" data-go="l${l.n}-sheet">Worksheet</button><button class="btn" data-go="l${l.n}-cards">Cue and response cards</button></div>`).join("")}</div>`;
- else if(v==="books"){const rows=u.lessons.map(l=>{const R=RES[l.n]||{},bk=(R.books||[]).map(b=>`<div class="urow"><b>${esc(b[0])}${b[1]?" by "+esc(b[1]):""}</b>${b[2]?`<a class="lnk" href="${YT(b[2])}" target="_blank" rel="noopener">Read-aloud video</a>`:`<span class="chip">Book</span>`}</div>`),lk=(R.links||[]).map(k=>`<div class="urow"><b>${esc(k[0])}</b><a class="lnk" href="${k[1]}" target="_blank" rel="noopener">Open</a></div>`);return bk.length||lk.length?`<h3>Lesson ${l.n}: ${esc(l.t)}</h3><div class="ulist">${bk.join("")}${lk.join("")}</div>`:""}).join("");
+  <div class="ulist">${u.lessons.map(l=>{const d=deckFor(l);return `<div class="urow"><b>${esc(planName(l))}: ${esc(l.t)}</b>${d.url?`<span class="chip">${esc(d.name)}, slide ${d.slide}</span><button class="lnk" data-watch="${SLIDE[l.n][0]}:${d.slide}">Watch here</button><a class="lnk" href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open at slide ${d.slide}</a>`:`<span class="chip">No slides linked</span>`}</div>`}).join("")}</div>`;
+ else if(v==="games")body=u.lessons.map(l=>`<h3>${esc(planName(l))}: ${esc(l.t)}</h3><div class="ulist"><div class="urow">${l.g.map(g=>`<button class="btn" data-go="l${l.n}-${g.id}">${esc(g.t)}</button>`).join("")}<button class="btn" data-go="l${l.n}-move">Stand or Sit</button></div></div>`).join("");
+ else if(v==="print")body=`<p class="lede">Worksheets and laminate-ready cue and response cards for every lesson in this unit.</p><div class="ulist">${u.lessons.map(l=>`<div class="urow"><b>${esc(planName(l))}: ${esc(l.t)}</b><button class="btn" data-go="l${l.n}-sheet">Worksheet</button><button class="btn" data-go="l${l.n}-cards">Cue and response cards</button></div>`).join("")}</div>`;
+ else if(v==="books"){const rows=u.lessons.map(l=>{const R=RES[l.n]||{},bk=(R.books||[]).map(b=>`<div class="urow"><b>${esc(b[0])}${b[1]?" by "+esc(b[1]):""}</b>${b[2]?`<a class="lnk" href="${YT(b[2])}" target="_blank" rel="noopener">Read-aloud video</a>`:`<span class="chip">Book</span>`}</div>`),lk=(R.links||[]).map(k=>`<div class="urow"><b>${esc(k[0])}</b><a class="lnk" href="${k[1]}" target="_blank" rel="noopener">Open</a></div>`);return bk.length||lk.length?`<h3>${esc(planName(l))}: ${esc(l.t)}</h3><div class="ulist">${bk.join("")}${lk.join("")}</div>`:""}).join("");
   body=rows||`<p class="lede">No books or videos are linked for this unit yet. Add them in data/resources.js.</p>`}
- else if(v==="plan")body=`<p class="lede">Opens your Lesson Planner with the lesson ready to add to a plan, with its games, worksheet, cards and slides attached.</p><div class="ulist">${u.lessons.map(l=>`<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b><a class="lnk" href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></div>`).join("")}</div>`;
- const howto=`<details class="howto noprint"><summary>How to use this unit page</summary><ol><li><b>Lessons</b> shows every lesson in this unit. Tap one to open its page.</li><li><b>Slides</b> opens your Canva slides at the slide where each lesson starts.</li><li><b>Games</b> lists every game in the unit if you just want to play.</li><li><b>Print and cards</b> has each lesson's worksheet and laminate-ready cards.</li><li><b>Books and videos</b> lists the read-alouds from your slides.</li><li><b>Lesson Planner</b> adds a lesson to your plan with everything attached.</li></ol></details>`;
+ else if(v==="plan")body=`<p class="lede">Opens your Lesson Planner with the lesson ready to add to a plan, with its games, worksheet, cards and slides attached.</p><div class="ulist">${u.lessons.map(l=>`<div class="urow"><b>${esc(planName(l))}: ${esc(l.t)}</b><a class="lnk" href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></div>`).join("")}</div>`;
+ const howto=`<details class="howto noprint"><summary>How to use this category page</summary>${CLEAR_PATHS?`<ol><li><b>Materials</b> is the start page: every item in this area from the School-Age Master Inventory. Search or tap a type to narrow it down.</li><li>Tap <b>Build an activity</b> on an item to start a new lesson plan with it already in the materials list. Or tick <b>Pick</b> on a few items and build one activity with all of them.</li><li><b>Add to a plan</b> puts the item into a plan you already have. Each item shows the plans that use it.</li><li><b>Lesson plans</b> shows every plan in this category. Tap one to open it: title, goal, Ohio standards, how long, materials, steps and notes.</li><li>In edit mode, tap the header, subtitle or a plan card to rename it. Use the Category type box to tag it as a Theme day, Theme week or Idea.</li></ol>`:""}<ol data-paths="1"><li><b>Lesson plans</b> shows every plan in this category. Tap one to open it: the plan (goal, time, materials, steps, notes) is at the top, with its games and activities under it.</li><li>While editing, use the <b>Category type</b> box to tag this category as a Theme day, Theme week or Idea, and add when it happens.</li><li><b>Slides</b> opens your Canva slides at the slide where each lesson starts.</li><li><b>Games</b> lists every game in the unit if you just want to play.</li><li><b>Print and cards</b> has each lesson's worksheet and laminate-ready cards.</li><li><b>Books and videos</b> lists the read-alouds from your slides.</li><li><b>Lesson Planner</b> adds a lesson to your plan with everything attached.</li></ol></details>`;
  V().innerHTML=cover+menu+howto+`<div class="upanel">${body}</div>`;
+ wireMat(u);
 }
 function actKind(g){return g.ty==="quiz"||g.ty==="sort"?"Game":g.ty==="move"?"Whole class":g.ty==="sheet"||g.ty==="cards"?"Print":g.ty==="res"?"Slides and books":"Activity"}
 function actCard(l,g,i){const T=UT[l.u.n]||UT[1],c=T.pal[(i+l.n)%T.pal.length],r=(((i+l.n)*37)%7-3)*.8,b=best[l.n+'-'+g.id];
  const face=T.look==="faces"?`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="${c}" stroke="#13201f" stroke-width="5"/><circle cx="36" cy="40" r="5" fill="#13201f"/><circle cx="64" cy="40" r="5" fill="#13201f"/><path d="${FACE[(i+l.n)%FACE.length]}" transform="translate(0 20)" fill="none" stroke="#13201f" stroke-width="5" stroke-linecap="round"/></svg>`:"";
  return `<button class="lk" data-go="l${l.n}-${g.id}" style="--c:${c};--r:${r}deg;animation-delay:${i*.05}s">${face}<span class="n">${T.look==="notebook"?i+1:actKind(g)}</span><h4>${esc(g.t)}</h4><p>${esc(g.d)}</p><div class="meta">${b!==undefined?"Best: "+esc(b):g.ty==="res"&&RES[l.n]&&(RES[l.n].books||[]).length?RES[l.n].books.length+" book"+(RES[l.n].books.length>1?"s":""):actKind(g)}</div></button>`}
+function planPage(l){
+ crumbs(l);redraw=null;setCat(l.u);const u=l.u,T=UT[u.n]||UT[1],pos=u.lessons.indexOf(l),prev=u.lessons[pos-1],next=u.lessons[pos+1],ed=EDITING();
+ const cover=`<section class="ucover lcover" style="background:${T.bg};box-shadow:inset 0 -14px 0 ${UC(u)},6px 6px 0 var(--line)"><div class="unum" style="font-size:22px;opacity:1"><span class="chip" style="background:${UC(u)};color:#fff" data-pe-o="Unit ${u.n} · Lesson ${l.n}">${THM(u).tag?esc(tagName(THM(u).tag))+" · ":""}${esc(planName(l))}</span> <span style="font-family:Nunito;font-weight:900;font-size:14px">${pos+1} of ${u.lessons.length} in ${esc(themeName(u))}</span></div><h2 data-bind="pf:${l.n}:title">${esc(planTitle(l))}</h2>${PLN(l).goal?`<p style="font-size:20px">${esc(PLN(l).goal)}</p>`:PH("p")}<span class="art" aria-hidden="true">${T.art}</span></section>`;
+ const box=planBox(l)||`<section class="pbox"><h3 class="lsec">Lesson plan</h3><p class="note">This lesson plan is empty. Turn on edit mode (Admin) to fill it in.</p></section>`;
+ const steps=`<div class="row noprint" style="margin:18px 0 6px;justify-content:space-between">${prev?`<button class="btn ghost" data-go="l${prev.n}">${esc(planName(prev))}: ${esc(planTitle(prev))}</button>`:`<span></span>`}${next?`<button class="btn" data-go="l${next.n}">Next: ${esc(planName(next))}: ${esc(planTitle(next))}</button>`:`<button class="btn ghost" data-go="u${u.n}-plans">Back to ${esc(themeName(u))} plans</button>`}</div>`;
+ const del=SMP(l)?(ed?`<p class="noprint pe-free"><button class="btn ghost" data-act="smptog" data-n="${l.n}">${PLN(l).nosample?"Bring back the sample":"Clear this sample"}</button></p>`:PH()):!l.custom?"":ed?`<p class="noprint pe-free"><button class="btn ghost" data-act="delplan" data-n="${l.n}">Remove this plan</button></p>`:PH();
+ V().innerHTML=cover+box+(ed?PH():`<p class="noprint"><button class="btn ghost" data-act="planprint">Print this plan</button></p>`)+del+steps+PH("section");
+}
 function lesson(l){
+ if(CLEAR_PATHS)return planPage(l);
  crumbs(l);
  const u=l.u,T=UT[u.n]||UT[1],d=deckFor(l),X=id=>EXTRA.find(x=>x.id===id),pos=u.lessons.indexOf(l);
  const sec=(id,title,items,start)=>items.length?`<h3 class="lsec" id="${id}">${title}</h3><div class="L-${T.look}">${items.map((g,i)=>actCard(l,g,i+(start||0))).join("")}</div>`:"";
- const menu=`<nav class="umenu noprint" aria-label="Lesson ${l.n} menu"><button data-jump="ls-play" class="on">Activities</button><button data-jump="ls-rout">Warm-ups and closings</button><button data-jump="ls-print">Print</button><button data-jump="ls-res">Slides and books</button>${d.url?`<button data-watch="${SLIDE[l.n][0]}:${d.slide}">Watch slides here</button><a href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open my slides in Canva (slide ${d.slide})</a>`:""}<a href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></nav>`;
- const cover=`<section class="ucover lcover" style="background:${T.bg}"><div class="unum" style="font-size:22px;opacity:1"><span class="chip">Unit ${u.n} · Lesson ${l.n}</span> <span style="font-family:Nunito;font-weight:900;font-size:14px">${pos+1} of ${u.lessons.length} in ${esc(u.t)}</span></div><h2>${esc(l.t)}</h2><p style="font-size:20px">${esc(l.q)}</p><span class="art" aria-hidden="true">${T.art}</span></section>`;
+ const menu=`<nav class="umenu noprint" aria-label="Plan menu">${PF.some(([k])=>PLN(l)[k])||EDITING()?'<button data-jump="ls-plan">Plan</button>':""}<button data-jump="ls-play" class="on">Activities</button><button data-jump="ls-rout">Warm-ups and closings</button><button data-jump="ls-print">Print</button><button data-jump="ls-res">Slides and books</button>${d.url?`<button data-watch="${SLIDE[l.n][0]}:${d.slide}">Watch slides here</button><a href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open my slides in Canva (slide ${d.slide})</a>`:""}<a href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></nav>`;
+ const cover=`<section class="ucover lcover" style="background:${T.bg};box-shadow:inset 0 -14px 0 ${UC(u)},6px 6px 0 var(--line)"><div class="unum" style="font-size:22px;opacity:1"><span class="chip" style="background:${UC(u)};color:#fff" data-pe-o="Unit ${u.n} · Lesson ${l.n}">${THM(u).tag?esc(tagName(THM(u).tag))+" · ":""}${esc(planName(l))}</span> <span style="font-family:Nunito;font-weight:900;font-size:14px">${pos+1} of ${u.lessons.length} in ${esc(themeName(u))}</span></div><h2 data-bind="l:${l.n}:t">${esc(l.t)}</h2><p style="font-size:20px" data-bind="l:${l.n}:q">${esc(l.q)}</p><span class="art" aria-hidden="true">${T.art}</span></section>`;
  const prev=u.lessons[pos-1],next=u.lessons[pos+1];
- const steps=`<div class="row noprint" style="margin:18px 0 6px;justify-content:space-between">${prev?`<button class="btn ghost" data-go="l${prev.n}">Lesson ${prev.n}: ${esc(prev.t)}</button>`:`<span></span>`}${next?`<button class="btn" data-go="l${next.n}">Next: Lesson ${next.n}: ${esc(next.t)}</button>`:`<button class="btn ghost" data-go="u${u.n}">Back to Unit ${u.n}</button>`}</div>`;
+ const steps=`<div class="row noprint" style="margin:18px 0 6px;justify-content:space-between">${prev?`<button class="btn ghost" data-go="l${prev.n}">${esc(planName(prev))}: ${esc(prev.t)}</button>`:`<span></span>`}${next?`<button class="btn" data-go="l${next.n}">Next: ${esc(planName(next))}: ${esc(next.t)}</button>`:`<button class="btn ghost" data-go="u${u.n}">Back to ${esc(themeName(u))}</button>`}</div>`;
  OG={l,g:null};
  const howto=`<details class="howto noprint"><summary>How to use this lesson page</summary><ol><li>The box on the left sets <b>how students answer</b> (say it, cards, thumbs, fingers and more). Set it once. It carries into every game, and each game only offers ways that fit it.</li><li><b>Activities:</b> open a game on the big screen. Stand or Sit is the whole-class moving game.</li><li><b>Warm-ups and closings:</b> quick routines already filled in with this lesson's question and words, with timers.</li><li><b>Print:</b> a worksheet with an answer key, and cards to laminate.</li><li><b>Slides and books:</b> your slides open at this lesson, plus the read-aloud links.</li></ol><p class="note" style="margin:4px 0">New here? <button class="say" data-act="tour" style="min-height:36px;padding:2px 10px">Take the 1-minute tour</button></p></details>`;
- V().innerHTML=cover+`<div class="lgrid"><aside class="lside">${otrPanel()}</aside><div class="lmain">`+menu+howto+`<div class="upanel">`+
+ V().innerHTML=cover+`<div class="lgrid"><aside class="lside">${otrPanel()}</aside><div class="lmain">`+menu+howto+planBox(l)+`<div class="upanel">`+
   sec("ls-play","Activities",l.g.concat([X("move")]))+
   `<h3 class="lsec" id="ls-rout">Warm-ups, partner talk and closings</h3>`+["Welcome","During","Closing"].map(w=>`<h4 class="lsub">${w==="Welcome"?"Welcome":w==="During"?"During the lesson":"Closing"}</h4><div class="L-${T.look}">${ROUT.filter(r=>r.when===w).map((r,i)=>routineCard(l,r,i)).join("")}</div>`).join("")+
   sec("ls-print","Print",[X("sheet"),X("cards")],l.g.length+1)+
@@ -770,7 +944,9 @@ function drawSheet(){
 
 /* ---------- Adapt: settings, picture supports, own pictures ---------- */
 let redraw=null;
-const AD=Object.assign({rate:0.9,pics:true,big:false,fo:"all",auto:false,font:false,steps:false,edit:false},store.get("adapt",{}));
+/* Adapt is turned off for now: set SHOW_ADAPT to true to bring the button and its saved settings back */
+const SHOW_ADAPT=false;
+const AD=Object.assign({rate:0.9,pics:true,big:false,fo:"all",auto:false,font:false,steps:false,edit:false},SHOW_ADAPT?store.get("adapt",{}):{});
 if(AD.two&&AD.fo==="all")AD.fo="2";delete AD.two;if(!["1","2","3","4","all"].includes(AD.fo))AD.fo="all";
 let PICS=store.get("pics",{});
 function applyAD(){const c=document.documentElement.classList;c.toggle("ad-big",AD.big);c.toggle("ad-font",AD.font);c.toggle("ad-edit",AD.edit)}
@@ -1233,9 +1409,14 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
 /* tap the site name at the top to go home (not while editing the page) */
 document.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest(".mast h1[data-go]");if(h&&!document.documentElement.classList.contains("pe-on")){if(location.hash)location.hash="";else window.scrollTo(0,0)}});
 function route(){
+ try{setCat(null)}catch(e){}
+ try{syncCustom()}catch(e){}
  const h=(location.hash||"").slice(1),mu=h.match(/^u(\d+)(?:-(\w+))?$/);
  if(h==="otr-cards"){otrCards();window.scrollTo(0,0);return}
  if(h==="help"){helpPage();if(!TOUR.on)window.scrollTo(0,0);return}
+ if(h==="req"||/^req-\w+$/.test(h)){reqPage(h.slice(4));return}
+ if(window.YCH_VIS){if(h==="visuals"||/^vis-\w+$/.test(h)){crumbs();setCat(null);redraw=()=>window.YCH_VIS.page(V(),(location.hash||"").slice(1));redraw();window.scrollTo(0,0);return}window.YCH_VIS.bar("")}
+ if(h==="lanyards"){crumbs();setCat(null);redraw=null;if(window.YCH_LAN)window.YCH_LAN.page(V());else V().innerHTML=`<p class="lede">Loading the lanyard cards...</p>`;window.scrollTo(0,0);return}
  const mr=h.match(/^l(\d+)-r-(\w+)$/);if(mr){const l=LN(+mr[1]),r=ROUT.find(x=>x.id===mr[2]);if(l&&r){try{speechSynthesis.cancel()}catch(e){}routineView(l,r);window.scrollTo(0,0);return}}
  if(h==="cards"){crumbs();const l0=(cur&&cur.lib&&cur.l)||L[0];cur={l:l0,g:{t:"Card library",d:"Every cue and response card for every lesson, in one place. Pick a lesson and how students will answer."},only:null,from:null,lib:true,resp:true,cue:true,ss:false,sz:"4",ans:false};drawCardsPage();window.scrollTo(0,0);return}
  if(mu){const u=PE.find(x=>x.n===+mu[1]);if(u){try{speechSynthesis.cancel()}catch(e){}unit(u,mu[2]);window.scrollTo(0,0);return}}
@@ -1253,6 +1434,7 @@ document.addEventListener("click",e=>{
  if(AD.edit&&!e.target.closest(".modal")&&!e.target.closest(".crumbs")&&!e.target.closest(".say")){const k=e.target.closest("[data-k]");if(k){e.preventDefault();openPic(k.dataset.k);return}}
  const t=e.target.closest("button");if(!t)return;
  if(t.dataset.jump){const el=document.getElementById(t.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));return}
+ if(t.dataset.act==="delplan"){e.preventDefault();if(!t.dataset.sure){t.dataset.sure="1";t.textContent="Tap again to remove this plan";return}const n=+t.dataset.n,l=LN(n),u=l&&l.u;asAdmin(()=>{const Y=YEd();if(Y&&Y.delPlan)Y.delPlan(n);syncCustom();location.hash=u?"u"+u.n+"-plans":"";route()});return}
  if(t.dataset.act==="readall"){readAll(t);return}
  if(t.dataset.act==="trysp"){speak("This is how fast I will read.");return}
  if(t.dataset.rate){setRate(t.dataset.rate);return}
@@ -1278,6 +1460,10 @@ document.addEventListener("click",e=>{
  if(a==="hidestart"){store.set("hidestart",true);route();return}
  if(a==="showstart"){store.set("hidestart",false);route();return}
  if(a==="adopen"){adOpen();return}
+ if(a==="rqprint"){rqPrint();return}
+ if(a==="planprint"){window.print();return}
+ if(a==="smptog"){const l=LN(+t.dataset.n),Y=YEd();if(l&&Y&&Y.setMeta){Y.setMeta("plans",l.n,"nosample",PLN(l).nosample?"":"1");route()}return}
+ if(a==="qaprint"){rqPrint("rq-quality");return}
  if(a==="adclose"){adClose();return}
  if(a==="piclose"){$("#pim").classList.remove("on");(redraw||route)();return}
  if(a==="pirm"){delete PICS[PK];savePics();drawPrev();return}
@@ -1321,7 +1507,13 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="xi
 window.addEventListener("hashchange",()=>{if(OTR.open){OTR.open=false;otrModal()}stopRead();redraw=null;route()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#adm").classList.contains("on"))adClose();else if($("#pim").classList.contains("on")){$("#pim").classList.remove("on");(redraw||route)()}}});
 /* ---------- 1-minute tour: spotlights the real page, one step at a time ---------- */
-const TOUR={on:false,i:0,steps:[
+const TOUR={on:false,i:0,steps:CLEAR_PATHS?[
+ {go:"",sel:".start",t:"Start here",x:"Pick what you want to do today. You can hide this box once you know your way around."},
+ {go:"",sel:".grid .utile",t:"Pick a category",x:"Each tile is a School-Age area, like Art supplies or Blocks."},
+ {go:"u1",sel:".umenu",t:"Lesson plans and materials",x:"Each category has its lesson plans and a Materials tab from the inventory."},
+ {go:"u1",sel:".upanel .lk",t:"Open a lesson plan",x:"Tap a plan card to see or fill in its goal, standards, materials and steps."},
+ {go:"",sel:".crumbs .reqb2",t:"Lanyard cards and requirements",x:"Site cards for every location and the licensing and Step Up To Quality rules."},
+ {go:"",sel:".crumbs .helpb",t:"Help is always here",x:"Answers to common questions. You can take this tour again from there."}]:[
  {go:"",sel:".start",t:"Start here",x:"New teachers start here. Pick what you want to do today. You can hide this box once you know your way around."},
  {go:"",sel:".grid .utile",t:"Pick a unit",x:"Each tile is a PATHS unit. Units 1 to 10 follow your PATHS order."},
  {go:"u1",sel:".umenu",t:"Every unit has a menu",x:"Lessons, your slides, all the games, things to print, read-aloud books and the Lesson Planner."},
@@ -1332,7 +1524,7 @@ const TOUR={on:false,i:0,steps:[
  {go:"l1",sel:"#ls-play + div",t:"Activities",x:"Games for the big screen or a tablet, plus Stand or Sit for the whole class. Tap one to play."},
  {go:"l1",sel:"#ls-rout",t:"Warm-ups and closings",x:"Quick routines like Think-Pair-Share and Fist to Five, already filled in with this lesson's words. Each has a timer."},
  {go:"l1",sel:"#ls-print",t:"Print",x:"A worksheet with an answer key, and cue and answer cards to laminate. The cards match how students answer."},
- {go:"l1",sel:".crumbs .adapt",t:"Adapt for your students",x:"Picture supports, bigger text, read aloud, an easy-to-read font, and fewer choices (field of 2, 3 or 4)."},
+ ...(SHOW_ADAPT?[{go:"l1",sel:".crumbs .adapt",t:"Adapt for your students",x:"Picture supports, bigger text, read aloud, an easy-to-read font, and fewer choices (field of 2, 3 or 4)."}]:[]),
  {go:"l1",sel:".crumbs .helpb",t:"Help is always here",x:"Explanations and answers to common questions. You can take this tour again from there."}]};
 function tourStart(){TOUR.on=true;TOUR.i=0;tourGo()}
 function tourEnd(){TOUR.on=false;const t=$("#tour");if(t)t.remove();store.set("seen",1)}
@@ -1361,15 +1553,12 @@ document.addEventListener("keydown",e=>{if(!TOUR.on)return;if(e.key==="Escape")t
 function helpPage(){crumbs();redraw=null;
  const faq=[
   ["Do my students need accounts or logins?","No. Nobody signs in. Open the site on the big screen, a laptop or a tablet and play."],
-  ["Where are my settings saved?","On this device, in this browser. That includes how students answer, Adapt settings, pictures you added, scores and the Student of the Week bag. Another computer or a different browser starts fresh. Clearing your browser history can erase them."],
+  ["Where are my settings saved?","On this device, in this browser. That includes how students answer, scores and the Student of the Week bag. Another computer or a different browser starts fresh. Clearing your browser history can erase them."],
   ["Is any student information collected?","No. Nothing is sent anywhere. Class names you type for picking students stay on this device."],
   ["Why don't I see every way to answer on some games?","The site only offers ways that work for that game. Thumbs or stand or sit only fit games with 2 answers. Fingers fit up to 5 answers. Actions and corners fit up to 4. Fist to five and 0 to 10 show how sure students are, so they are for check-ins, not for picking an answer."],
   ["I picked a way to answer, but this game is using a different one. Why?","Your pick doesn't fit this game, so the game uses the closest way that does and tells you so in the box beside the game. Your pick comes back on games where it fits. Nothing you set is lost."],
   ["Some questions have 2 choices and some have 3. Is that a mistake?","No. Yes-or-no questions have 2 choices. The rest have 3. The letters on the screen (A, B, C) always match the letter cards and the words read to the class."],
   ["What do All-Go, Combo and Solo mean?","All-Go: the whole class answers at once. Combo: partners or small groups talk first, then answer together. Solo: one student answers and a classmate says it again in their own words."],
-  ["What do ISO, FO2, FO3 and FO4 mean in Adapt?","Field of choices. ISO (isolation) shows only the right answer. FO2 shows the right answer and 1 other. FO3 and FO4 show 3 or 4 choices. Use them for students who need fewer choices."],
-  ["Can I add my own pictures?","Yes. Open Adapt and turn on picture mode, then tap any question or choice in a game to add a photo or picture symbol. Your pictures show up on the printed cards too. Turn picture mode off to play."],
-  ["Can I add my own wrong answers to a question?","Yes. In a pick-the-answer game, open Adapt. You can type extra wrong answers for the question that's on the screen."],
   ["How do I print cards so they last?","Print on card stock, cut on the dashed lines and laminate. Large prints 2 per page, medium 4, small 6. If printing is blocked, open the site from its GitHub link (cap136.github.io/paths-extended) and print from there."],
   ["My slides open on slide 1 instead of the lesson. What do I do?","Canva sometimes ignores the slide number. Use the slide number shown next to the link to jump there."],
   ["Can I use this without PATHS?","The games, cards and routines work on their own. The slides and book links follow the PATHS lessons."],
@@ -1394,6 +1583,10 @@ if(!store.get("seen",false)&&!location.hash)setTimeout(()=>$("#wel").classList.a
 route();
 /* lets edit.js (admin edit mode) reach the unit looks, extra activities and the current screen */
 window.YCH_APP={UT,EXTRA,get redraw(){return redraw}};
+setTimeout(invLive,400);
+(function(){let was=EDITING();new MutationObserver(()=>{const now=EDITING();if(now!==was){was=now;if(/^#?(u\d+|l\d+)$/.test(location.hash.slice(1))||/^u\d+/.test(location.hash.slice(1)))route()}}).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+ new MutationObserver(()=>{if(V().querySelector("[data-pf]:not([data-w]),[data-tag]:not([data-w]),[data-matpick]:not([data-w])")){wireThemeEdits();V().querySelectorAll("[data-pf],[data-tag],[data-matpick]").forEach(x=>x.dataset.w=1)}}).observe(V(),{childList:true});
+ window.addEventListener("pe-data",()=>{if(!location.hash||/^#(u\d+|l\d+)/.test(location.hash))try{route()}catch(e){}})})();
 }
 </script>
 <style>
@@ -1457,8 +1650,10 @@ window.YCH_APP={UT,EXTRA,get redraw(){return redraw}};
  document.addEventListener("click",e=>{const b=e.target.closest("[data-watch]");if(!b)return;e.preventDefault();e.stopPropagation();const [u,s]=b.dataset.watch.split(":").map(Number);open(u,s)},true);
 })();
 </script>
-<script src="data/site.js"></script>
-<script src="edit.js?v=7"></script>
-<script src="pe-editor.js?v=8"></script>
+<script src="data/site.js?v=lp1"></script>
+<script src="edit.js?v=lp14"></script>
+<script src="pe-editor.js?v=16"></script>
+<script src="lanyards.js?v=lp4"></script>
+<script src="profiles.js"></script>
 </body>
 </html>

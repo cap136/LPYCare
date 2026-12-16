@@ -12,11 +12,12 @@ const LSK=k=>"lpy-"+k;
 const lget=(k,d)=>{try{const v=localStorage.getItem(LSK(k));return v?JSON.parse(v):d}catch(e){return d}};
 const lset=(k,v)=>{try{localStorage.setItem(LSK(k),JSON.stringify(v))}catch(e){}};
 const clone=o=>JSON.parse(JSON.stringify(o));
-const blank=()=>({v:1,t:0,text:{},hide:[],order:{},design:{},unitBg:{},pinH:"",showPill:true,api:""});
+const blank=()=>({v:1,t:0,text:{},hide:[],order:{},design:{},unitBg:{},pinH:"",showPill:true,api:"",themes:{},plans:{}});
 const norm=o=>Object.assign(blank(),clone(o||{}));
 const PUB=norm(window.YCH_SITE);
 const DRAFT=lget("siteDraft",null);
 let S=(DRAFT&&(DRAFT.t||0)>=(PUB.t||0))?norm(DRAFT):PUB;
+if(!S.pinH&&DRAFT&&DRAFT.pinH)S.pinH=DRAFT.pinH; /* a site update keeps the PIN made on this device */
 let ADMIN=!!lget("admin",false)&&!!S.pinH, EDIT=false, hist=[], pubTimer=null, status="", applying=false;
 const APP=()=>window.YCH_APP||{};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -453,7 +454,7 @@ function onKey(e){
  if(!ed||!e.target.closest||!e.target.closest(".ych-editing"))return;
  e.stopPropagation();
  if(e.key===" "&&e.type==="keydown"){e.preventDefault();document.execCommand("insertText",false," ");return}
- if(e.key==="Enter"){e.preventDefault();ed.sp.blur()}
+ if(e.key==="Enter"){e.preventDefault();document.execCommand("insertLineBreak")}
  else if(e.key==="Escape"){e.preventDefault();finishEdit(false)}
 }
 /* ---------- drag to move ---------- */
@@ -494,6 +495,17 @@ window.addEventListener("beforeunload",()=>lset("toolOpen",!!$("#ych-bar")));
 function lock(){ADMIN=false;lset("admin",false);if(window.PageEditor)window.PageEditor.setOn(false);closeTool();if(window.PageEditor)window.PageEditor.toggleBtn();pill()}
 function designColors(){const cs=getComputedStyle(document.documentElement);return COLORS.map(([k,l,def])=>{let v=(S.design||{})[k]||cs.getPropertyValue("--"+k).trim()||def;try{const c=document.createElement("canvas").getContext("2d");c.fillStyle=v;v=c.fillStyle}catch(e){}return [k,l,String(v).toLowerCase()]})}
 function setDesignColor(k,v){snap();S.design[k]=v;applyDesign();commit()}
-window.YCH_EDIT={get site(){return S},designColors,setDesignColor,token,isAdmin:()=>ADMIN,askPin:cb=>{AFTERPIN=cb||null;pinBox()},design:()=>designBox(),settings:()=>setBox(),lock};
+function setMeta(kind,n,key,val){if(!ADMIN)return;S[kind]=S[kind]||{};const own=(S[kind][n]||{}),sm=kind==="plans"&&!own.nosample&&((window.YCH_SAMPLES||{})[n]||{})[key]||"";const cur=own[key]!=null?own[key]:sm;if(cur===(val||""))return;snap();const o=S[kind][n]=S[kind][n]||{};if(val)o[key]=val;else if(sm)o[key]="";else delete o[key];if(!Object.keys(o).length)delete S[kind][n];commit(false)}
+function bindText(bind,val){if(!ADMIN)return;const [kind,n,key]=String(bind).split(":");val=(val||"").trim();snap();
+ if(kind==="pf"||kind==="tf"){const box=kind==="pf"?"plans":"themes";S[box]=S[box]||{};const o=S[box][n]=S[box][n]||{};if(val&&!/^(Add a subtitle|Add a short description|Lesson plan)$/.test(val))o[key]=val;else delete o[key];if(!Object.keys(o).length)delete S[box][n]}
+ else if(kind==="tn"||kind==="pn"){const box=kind==="tn"?"themes":"plans";S[box]=S[box]||{};const o=S[box][n]=S[box][n]||{};if(val)o.name=val;else delete o.name;if(!Object.keys(o).length)delete S[box][n]}
+ else{let obj=null;(window.PE||[]).forEach(u=>{if(kind==="u"&&String(u.n)===n)obj=u;if(kind==="l")(u.lessons||[]).forEach(l=>{if(String(l.n)===n)obj=l})});if(!obj)return;
+  const orig=(obj.__o&&obj.__o[key]!=null)?obj.__o[key]:obj[key];S.text=S.text||{};if(!val||val===orig)delete S.text[orig];else S.text[orig]=val}
+ commit(true)}
+function setLanyard(o){if(!ADMIN)return;snap();S.lanyard=o;commit(false)}
+function setVisuals(o){if(!ADMIN)return;snap();S.visuals=o;commit(false)}
+function addPlan(o){if(!ADMIN)return 0;snap();S.plans=S.plans||{};let n=1000;while(S.plans[n])n++;const c={};Object.keys(o||{}).forEach(k=>{if(o[k])c[k]=o[k]});c.cat=String((o||{}).cat||"");S.plans[n]=c;commit(false);return n}
+function delPlan(n){if(!ADMIN||!S.plans||!S.plans[n])return;snap();delete S.plans[n];commit(false)}
+window.YCH_EDIT={get site(){return S},setMeta,addPlan,delPlan,setLanyard,setVisuals,bindText,designColors,setDesignColor,token,isAdmin:()=>ADMIN,askPin:cb=>{AFTERPIN=cb||null;pinBox()},design:()=>designBox(),settings:()=>setBox(),lock};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
