@@ -1,0 +1,2 @@
+/* Lake Primary's own calendar. A GitHub job (.github/workflows/school-calendar.yml) refreshes this file; don't edit it by hand. */
+window.YCH_FEED={"at":"2026-12-21","ev":[["f20270226-end-of-2nd-trimester","2027-02-26","","End of 2nd Trimester",""],["f20270310-spring-picture-day","2027-03-10","","Spring Picture Day","7:45 AM to 1:30 PM"],["f20270315-right-to-read-week","2027-03-15","2027-03-19","Right to Read Week",""],["f20270527-end-of-3rd-trimester","2027-05-27","","End of 3rd Trimester",""]]};

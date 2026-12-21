@@ -1,0 +1,23 @@
+name: School calendar
+on:
+  schedule:
+    - cron: "20 9 * * *"
+  workflow_dispatch:
+  push:
+    paths: [tools/school-feed.py, .github/workflows/school-calendar.yml]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/school-feed.py
+      - run: |
+          git diff --quiet data/school-feed.js && exit 0
+          git config user.name "school-calendar"
+          git config user.email "school-calendar@users.noreply.github.com"
+          git commit -qm "School calendar refresh" data/school-feed.js
+          git pull -q --rebase && git push -q
