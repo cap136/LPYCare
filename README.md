@@ -63,3 +63,7 @@ Site directors can make a profile, Girls Hub style. No student information anywh
 ## Calendar (`#calendar`)
 
 School and Y Care dates in one month view. Built-in dates are in `data/calendar.js` (Lake Local's board-approved 2026-2027 calendar and the Y's closed days). Lake Primary's own events are in LPYCare's `data/school-feed.js`, refreshed daily by `.github/workflows/school-calendar.yml` there. Admin adds and changes dates on the page; they save in `data/site.js` (`calendar`).
+
+## Site coordinators
+
+Coordinators sign in at the bottom left with a name and PIN and can change only this site. The code is `coord.js` in ycarehub, and Caitlin manages it from ycarehub's All sites tab. See the ycarehub README. When it's on, the old Admin PIN and GitHub key aren't used here.
