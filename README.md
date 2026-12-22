@@ -14,7 +14,7 @@ Live site: https://cap136.github.io/LPYCare/
 - Slides: your own Canva decks from `data/resources.js` (`DECKS`, and `SLIDE` for where each lesson starts). Lesson pages have an **Open my slides** button.
 - `data/unitNN.js`: one file of games per unit. Add a lesson by copying a block in the same format.
 
-Live copy of ycarehub, last matched Dec 16 2026. Left out on purpose: the Reference page (SEL domains, executive functioning), the Daily schedule page, the SEL standards section and pickers, and the skill codes on sample plans.
+Live copy of ycarehub, last matched Dec 22 2026. Left out on purpose: the Reference page (SEL domains, executive functioning), the Daily schedule page, the SEL standards section and pickers, and the skill codes on sample plans.
 
 ## Lesson Planner link
 
@@ -67,3 +67,7 @@ School and Y Care dates in one month view. Built-in dates are in `data/calendar.
 ## Site coordinators
 
 Coordinators sign in at the bottom left with a name and PIN and can change only this site. The code is `coord.js` in ycarehub, and Caitlin manages it from ycarehub's All sites tab. See the ycarehub README. When it's on, the old Admin PIN and GitHub key aren't used here.
+
+## Basics that come from the main site
+
+Supplies, Shopping list, Training, Connection and Roles load their code and starting content from ycarehub, so an update there reaches this site by itself. What this site adds or changes is kept in its own `data/site.js` and `data/pages.json`. Left out: Daily schedule, Reference, Print room, and Caitlin's private pages (My shelf tab, Drop and sort, All sites).

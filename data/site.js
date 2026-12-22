@@ -202,5 +202,36 @@ window.YCH_SITE = {
  },
  "site": {},
  "pinH": "",
- "api": ""
+ "api": "",
+ "training": {
+  "secs": [
+   {
+    "id": "new",
+    "t": "New staff start here",
+    "d": ""
+   },
+   {
+    "id": "year",
+    "t": "Every year",
+    "d": ""
+   },
+   {
+    "id": "any",
+    "t": "Anytime",
+    "d": ""
+   }
+  ],
+  "items": [
+   {
+    "id": "tmxr1qbtw0mz",
+    "k": "Video",
+    "t": "Kids Learn This Through Play",
+    "d": "",
+    "url": "https://www.youtube.com/watch?v=hPoy_2gr8tM",
+    "tags": [],
+    "s": "any"
+   }
+  ],
+  "tags": []
+ }
 };
